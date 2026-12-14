@@ -374,7 +374,7 @@ security definer
 set search_path to 'crv', 'public', 'pg_temp'
 as $$
     select s.show_id, s.title, s.sort_title, s.slug, f.format_name,
-           g.genre_name, crv.slugify(g.genre_name), s.description,
+           g.genre_name, nullif(crv.slugify(g.genre_name), ''), s.description,
            s.first_aired, s.first_aired_precision, s.last_aired, s.last_aired_precision,
            s.episodes_produced, c.episodes_logged, c.episodes_on_hand
       from crv.show s
