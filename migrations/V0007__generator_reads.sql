@@ -137,7 +137,7 @@ create or replace function api.show_episodes(p_slug text, p_sort text default 'n
 returns table (episode_id bigint, episode_number integer, number_status text, title text, sort_title text,
                released date, released_precision text, released_display text, kind text,
                arc_title text, arc_part integer, remake_of_episode_id bigint, runtime_minutes integer,
-               survives boolean, recordings bigint, on_hand bigint, recording_status text, total bigint)
+               survives boolean, recordings bigint, on_hand boolean, recording_status text, total bigint)
 language plpgsql
 stable
 security definer
@@ -157,7 +157,7 @@ begin
     select v.episode_id, v.episode_number, v.number_status, v.title, v.sort_title,
            v.released, v.released_precision, v.released_display, v.kind_name,
            v.arc_title, v.arc_part::integer, v.remake_of_episode_id, v.runtime_minutes::integer,
-           v.survives, v.recordings::bigint, v.on_hand::bigint, v.recording_status,
+           v.survives, v.recordings, v.on_hand, v.recording_status,
            count(*) over ()
       from crv.episode_list_v v
      where v.show_id = v_show
@@ -192,7 +192,7 @@ as $$
           where sg.is_active and s.is_active),
         (select count(*) from crv.episode_list_v),
         (select count(*) from crv.episode_list_v where survives),
-        (select count(*) from crv.episode_list_v where on_hand > 0),
+        (select count(*) from crv.episode_list_v where on_hand),
         (select count(*) from crv.recording where is_active),
         (select count(*) from crv.recording where is_active and is_on_hand),
         (select count(*) from crv.person where is_active),
