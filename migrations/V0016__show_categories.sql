@@ -3,7 +3,7 @@
 --   crv.show_category          a show's own browse categories (slug, name, intro, order)
 --   crv.episode_category       episode <-> category, up to three per episode, ranked
 --   CBSRMT seed                11 categories; 2,234 links proposed from genres, adaptation
---                              sources and synopsis keywords (tools: crv.assets/tools), with
+--                              sources and synopsis keywords (tools/cbsrmt_categories.py), with
 --                              ~77 Classic Favorites chosen by hand
 --   api.show_categories()      categories with episode counts
 --   api.show_episode_categories()  every episode's categories, for the generator
