@@ -8,7 +8,7 @@
 --   api.show_categories()      categories with episode counts
 --   api.show_episode_categories()  every episode's categories, for the generator
 --   api.aired_on_day()         a show's episodes first aired on a month/day, any year
---   api.episode_audio()        the public stream of an episode's best on-hand recording
+--   api.episode_audio()        the public stream address of an episode's best recording
 --
 -- Safe to run more than once.
 
@@ -2360,7 +2360,7 @@ as $$
     select r.episode_id, r.file_path, coalesce(r.mime_type, 'audio/mpeg'), r.duration_seconds::integer, r.source_name
       from crv.recording r
       left join crv.recording_quality q using (recording_quality_id)
-     where r.episode_id = p_episode_id and r.is_active and r.is_on_hand
+     where r.episode_id = p_episode_id and r.is_active
        and r.file_path ~* '^https?://'
      order by q.sort_order nulls last, r.recording_id
      limit 1;
@@ -2369,7 +2369,7 @@ $$;
 comment on function api.show_categories(text) is 'A show''s browse categories with active episode counts, in display order.';
 comment on function api.show_episode_categories(text) is 'Every active episode''s categories for a show (episode_id, category slug, rank).';
 comment on function api.aired_on_day(text, integer, integer) is 'A show''s episodes first aired on a given month and day, in any year, oldest first.';
-comment on function api.episode_audio(bigint) is 'The public stream (http/https) of an episode''s best on-hand recording, or no row.';
+comment on function api.episode_audio(bigint) is 'The public stream (http/https address) of an episode''s best recording, or no row.';
 
 grant execute on function api.show_categories(text) to crv_app, crv_owner;
 grant execute on function api.show_episode_categories(text) to crv_app, crv_owner;
