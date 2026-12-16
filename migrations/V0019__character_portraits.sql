@@ -85,7 +85,7 @@ begin
     perform crv.require_user();
 
     select c.character_name, s.slug,
-           (select g.canonical_key from crv.show_genre sg join crv.genre g using (genre_id)
+           (select crv.slugify(g.canonical_key) from crv.show_genre sg join crv.genre g using (genre_id)
              where sg.show_id = s.show_id and sg.is_active order by g.genre_id limit 1)
       into v_name, v_show, v_genre
       from crv.show_character c join crv.show s on s.show_id = c.show_id
