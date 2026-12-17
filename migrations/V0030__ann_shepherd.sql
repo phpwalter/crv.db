@@ -13,6 +13,6 @@ update crv.person
    set full_name = 'Ann Shepherd', family_name = 'Shepherd', sort_name = 'Shepherd, Ann', name_key = 'ann shepherd'
  where slug = 'ann-sheppard' and full_name <> 'Ann Shepherd';
 
-select crv.queue_rebuild('person', 'ann-sheppard', 'name corrected to Ann Shepherd');
+select crv.queue_rebuild('person', (select person_id::text from crv.person where slug = 'ann-sheppard'), 'name corrected to Ann Shepherd');
 
 commit;
