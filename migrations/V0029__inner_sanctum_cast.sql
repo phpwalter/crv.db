@@ -34,7 +34,6 @@ select v.full_name, v.g, v.m, v.f, v.s, 'Added from the Inner Sanctum episode lo
   ('Clifton Webb', 'Clifton', null, 'Webb', null),
   ('Dan Shepard', 'Dan', null, 'Shepard', null),
   ('Dave Driscoll', 'Dave', null, 'Driscoll', null),
-  ('Don Buka', 'Don', null, 'Buka', null),
   ('Donald Cook', 'Donald', null, 'Cook', null),
   ('Donald Dane', 'Donald', null, 'Dane', null),
   ('Dwight Weist', 'Dwight', null, 'Weist', null),
@@ -179,8 +178,7 @@ insert into is_credit values
   (74, false, 'Boris Karloff', 'Actor', 1, 'star', true, 'Named in: Wikipedia episode list.'),
   (75, false, 'Boris Karloff', 'Actor', 1, 'star', true, 'Named in: Wikipedia episode list.'),
   (77, false, 'Boris Karloff', 'Actor', 1, 'star', true, 'Named in: Wikipedia episode list.'),
-  (90, false, 'Don Buka', 'Actor', 1, 'star', true, 'Named in: Haendiges Vintage log.'),
-  (90, true, 'donald-buka', 'Actor', 2, 'star', true, 'Named in: Novak/Torres log.'),
+  (90, true, 'donald-buka', 'Actor', 1, 'star', true, 'Named in: Haendiges Vintage log, Novak/Torres log.'),
   (91, true, 'claude-rains', 'Actor', 1, 'star', true, 'Named in: Wikipedia episode list.'),
   (93, true, 'claude-rains', 'Actor', 1, 'star', true, 'Named in: Wikipedia episode list.'),
   (96, true, 'arnold-moss', 'Actor', 1, 'star', true, 'Named in: Wikipedia episode list.'),
@@ -1068,8 +1066,7 @@ insert into is_credit values
   (525, true, 'paul-mcgrath', 'Host', null, null, true, null),
   (526, true, 'donald-buka', 'Actor', 1, 'star', true, null),
   (526, true, 'paul-mcgrath', 'Host', null, null, true, null),
-  (526, false, 'Milton Lewis', 'Writer', null, null, true, null),
-  (527, false, 'Everett Sloane', 'Actor', 1, 'star', true, 'Named in: Haendiges Vintage log, Novak/Torres log, Wikipedia episode list.');
+  (526, false, 'Milton Lewis', 'Writer', null, null, true, null);
 
 insert into crv.episode_credit (episode_id, person_id, role_id, billing_order, billing_id, is_confirmed, notes)
 select e.episode_id, p.person_id, r.role_id, c.billing_order, b.billing_id, c.confirmed, c.notes
