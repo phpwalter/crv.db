@@ -32,6 +32,7 @@ create table if not exists crv.show_episode_share (
     unique (show_id, episode_id),
     unique (show_id, episode_number)
 );
+alter table crv.show_episode_share owner to crv_owner;
 comment on table crv.show_episode_share is 'An episode that belongs to another show but is also presented under this one (The War of the Worlds = Mercury Theatre #17).';
 
 create or replace function crv.show_episode_share_check() returns trigger language plpgsql as $$
@@ -60,6 +61,7 @@ create table if not exists crv.episode_production (
     unique (episode_id, original_episode_id),
     check (episode_id <> original_episode_id)
 );
+alter table crv.episode_production owner to crv_owner;
 comment on table crv.episode_production is 'A later production (episode_id) of the script first produced as original_episode_id, on another show.';
 
 create or replace view crv.show_episode_v as
@@ -75,6 +77,8 @@ select x.show_id, e.episode_id, x.episode_number, e.title, e.released, e.release
   join crv.show s on s.show_id = x.show_id and s.is_active
   join crv.show h on h.show_id = e.show_id and h.is_active
  where x.is_active;
+alter view crv.show_episode_v owner to crv_owner;
+alter function crv.show_episode_share_check() owner to crv_owner;
 comment on view crv.show_episode_v is 'Every (show, episode) pair: own episodes, plus shared ones with their number on the sharing show.';
 
 create or replace view crv.show_episode_list_v as
@@ -87,6 +91,7 @@ select v.episode_id, x.show_id, s.title, x.episode_number, 'confirmed'::text, v.
   join crv.episode_list_v v on v.episode_id = x.episode_id
   join crv.show s on s.show_id = x.show_id and s.is_active
  where x.is_active;
+alter view crv.show_episode_list_v owner to crv_owner;
 
 create or replace view crv.show_completeness_v as
  select s.show_id, s.title, s.episodes_produced,
