@@ -12,7 +12,7 @@ begin;
 
 select set_config('crv.user_id', (select user_id::text from crv.app_user where username = 'walter'), true);
 
-update crv.show set first_aired = date '1996-03-17', first_aired_precision = 'day', title = 'Imagination Theatre',
+update crv.show set first_aired = date '1996-03-17', first_aired_precision = 'day',
        description = coalesce(description, 'Imagination Theatre is Jim French''s syndicated radio drama anthology, heard from Seattle since March 1996: weekly programs of two half-hour plays, many from his continuing series such as The Adventures of Harry Nile and The Further Adventures of Sherlock Holmes.')
  where slug = 'imagination-theatre';
 insert into crv.person (full_name, given_name, family_name, notes)
