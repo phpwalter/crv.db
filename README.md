@@ -18,9 +18,15 @@ The full architecture is in [crv.gen/docs/ARCHITECTURE.md](https://github.com/ph
 - Write procedures add the affected pages to the rebuild queue, which `crv.gen` processes.
 - Curator permissions (user ↔ show) are checked inside the write procedures.
 
+## Research
+
+How episode logs, cast and crew, characters and people are researched and loaded: sources, filters,
+matching rules and the migration workflow. See [docs/RESEARCH.md](docs/RESEARCH.md).
+
 ## Layout
 
 ```
+docs/           RESEARCH.md: how shows are researched
 migrations/     ordered, never edited after commit: V0001__description.sql, V0002__…
 functions/      read functions (one file per function, re-runnable CREATE OR REPLACE)
 procedures/     write procedures (one file per procedure, re-runnable)
