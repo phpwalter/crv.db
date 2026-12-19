@@ -15,6 +15,10 @@ drop table if exists _ab;
 create temp table _ab on commit drop as
 select c.credit_id id from crv.episode_credit c where c.person_id = 337 and c.is_active;
 
+-- one primary portrait per person: #337's picture moves over as an extra
+update crv.person_image set is_primary = false
+ where person_id = 337 and image_id = '6cf25d84-f104-44f9-a358-7260ce4449a0' and is_primary;
+
 select crv.merge_person(335, 337, true, 'Walter: "Anthony Barrett" is an alias for "Tony Barrett"')
  where exists (select 1 from crv.person where person_id = 337 and is_active);
 
@@ -27,9 +31,6 @@ update crv.episode_credit c set credited_alias_id = a.alias_id
   from _ab d, crv.person_alias a
  where c.credit_id = d.id and c.person_id = 335 and a.person_id = 335 and a.alias_name = 'Anthony Barrett' and a.is_active
    and c.credited_alias_id is null;
-
-update crv.person_image set is_primary = false
- where person_id = 335 and image_id = '6cf25d84-f104-44f9-a358-7260ce4449a0' and is_primary;
 
 do $$
 begin
