@@ -35,7 +35,7 @@ drop table if exists _bv;
 create temp table _bv (num int, synopsis text, src text) on commit drop;
 insert into _bv values
  (1, 'A frightened young woman, Mei Long, wonders why Sam Chou brought her to Havana, and whether Slate knows about the priceless statue from Shanghai.', 'otrr'),
- (2, 'Slate is back from a run he didn''t want to make when Mario demands to know what happened to the goods from Key West, and Shannon finds himself caught up with gun runners.', 'otrr'),
+ (2, 'Slate is unhappy to be away from Cuba, and when Mario asks where the goods from Key West are, Shannon finds himself caught up with gun runners.', 'otrr'),
  (3, 'Shannon steps in when a man named Vic tries to take her papers from a frightened young woman, Delores Keyto, and ends up evening the odds between her and a pair of opium smugglers.', 'otrr+otrdl'),
  (4, 'A man named Bullock will pay anything to reach Key West but is killed first, and a tough named Johnny Rice sets out to see Shannon dead too.', 'otrr+otrdl'),
  (5, 'A treasure hunter named Witt tries to talk Shannon into joining him in a hunt for buried Spanish gold.', 'otrr'),
@@ -43,7 +43,7 @@ insert into _bv values
  (7, 'Sailor is hired to use her charms to help catch a spy on the island of San Tomas.', 'rgi'),
  (9, 'A printer named Sanchez is beaten, and Slate and Sailor uncover a ring forging American passports.', 'otrdl'),
  (11, 'Mr. Cameron asks Slate to free his daughter Cathy, held by a man named Norton aboard the gambling ship Blue Moon.', 'otrr+otrdl'),
- (12, 'Joe Bishop asks Slate to hold a package for him, and the jewel inside, the Tears of Siva, brings trouble to Shannon''s Place.', 'otrr'),
+ (12, 'Joe Bishop asks Slate to hold a package for him, and trouble follows it to Shannon''s Place.', 'otrr'),
  (15, 'During a storm an old woman walks into the hotel and takes a shot at Slate.', 'otrr'),
  (17, 'Sailor is asking a guest what makes a man propose when a dead man turns up in the lobby; a poisoning at Shannon''s Place is followed by a private detective''s murder on the beach.', 'otrr+otrdl'),
  (19, 'Mrs. Reed hires Slate to find her husband, who is tied to a murder, and the poisoner who is also hunting Tommy Reed sets a trap for Slate and Sailor.', 'otrr+otrdl'),
@@ -63,7 +63,7 @@ insert into _bv values
  (39, 'A young blonde, Alice Markel, registers at the hotel, then collapses on the beach and is dead by the time Slate and Sailor reach her.', 'otrr+otrdl'),
  (40, 'John Brewer asks Shannon to bring back his son Paul, an escaped killer from Guantánamo, before he kills again.', 'otrr+otrdl'),
  (41, 'Old Carlos Ruiz sells his fishing boat and gives the money away in the street, sure that his brother Juan means to kill him.', 'otrr+otrdl'),
- (43, 'Charles Morrel blames four people for his wife''s death at sea six years ago, and invites them to their own deaths.', 'otrdl'),
+ (43, 'Charles Morrel blames four people for his wife''s death at sea six years ago.', 'otrdl'),
  (45, 'Velma Bradford is found dazed on the beach, holding a blood-stained knife.', 'otrdl'),
  (47, 'Rhoda Gonzalez, a dying friend of Slate''s, hires the Bold Venture to take her back to the Isle of Pines for one last fling.', 'otrr+otrdl'),
  (48, 'Matt Jeffrey hires the Bold Venture for a fishing trip, refuses to talk to anyone, and is later found dead aboard.', 'otrr+otrdl'),
