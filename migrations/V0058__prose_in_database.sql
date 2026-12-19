@@ -6,7 +6,8 @@
 -- characters were "main". This moves them:
 --   crv.show_character.is_main   new: the show's leading characters (featured pages list them first)
 --   crv.show.summary             the header summary (Topper, Bold Venture; Adventures by Morse already had one)
---   crv.show_character.description  the main characters' descriptions
+--   crv.show_character.description  the main characters' descriptions, as the pages showed them
+--     (Adventures by Morse's two leads had short notes; the fuller page text replaces them)
 -- show_detail returns is_main with each character, main ones first. feature.json keeps layout and art only.
 -- Safe to run more than once.
 
@@ -39,7 +40,7 @@ insert into _chr values
  ('bold-venture', 'King Moses', 'A calypso singer who works at Shannon''s Place and sings the story along, commenting on each adventure in song.');
 update crv.show_character c
    set is_main = true,
-       description = coalesce(nullif(btrim(c.description), ''), x.description)
+       description = x.description
   from _chr x join crv.show s on s.slug = x.slug
  where c.show_id = s.show_id and c.character_name = x.name and c.is_active;
 
