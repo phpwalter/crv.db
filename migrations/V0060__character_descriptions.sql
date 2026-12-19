@@ -1,0 +1,360 @@
+-- V0060: a description for every character, and each show's main characters
+--
+-- Walter (2026-12-19): every character description belongs in the database ("All of them, no matter
+-- what"), with a main-character flag. Before this, 281 of 444 active characters had no description.
+-- This fills each empty crv.show_character.description and sets is_main for each show's leads.
+-- It never overwrites an existing description and never clears is_main.
+--
+-- Each row records how its description is grounded (basis):
+--   credits  from CRV's own data: the RadioGOLDINdex credit notes or the serials the character is in
+--   history  well-known radio history, cited to the show's reference page as 'probable' and noted
+--            for Walter's review
+--   thin     little is known; the description says only what the credits show
+-- Character 641 "Marian Kerby" (Adventures of Topper) looks like a duplicate of 840 "Marion Kerby".
+-- It gets a pointer description here; whether to merge it is Walter's call.
+-- Safe to run more than once.
+
+begin;
+
+select set_config('crv.user_id', (select user_id::text from crv.app_user where username = 'walter'), true);
+
+drop table if exists _cd;
+create temp table _cd (character_id bigint, slug text, name text, description text, is_main boolean, basis text) on commit drop;
+insert into _cd values
+ (622, 'adventures-of-topper', 'Heliatrope', 'Character played by Bob Corley', false, 'thin'),
+ (639, 'adventures-of-topper', 'Mr. Borris', 'Character played by Ed Latimer', false, 'thin'),
+ (641, 'adventures-of-topper', 'Marian Kerby', 'George Kerby''s ghostly wife, listed under the spelling Marian (see Marion Kerby)', false, 'credits'),
+ (433, 'aldrich', 'Homer Brown', 'Henry''s best friend and partner in mischief', true, 'history'),
+ (467, 'aldrich', 'Kathleen Anderson', 'Henry''s girlfriend', false, 'credits'),
+ (470, 'aldrich', 'Dizzy Stevens', 'Henry''s friend in the early shows', false, 'credits'),
+ (471, 'aldrich', 'Mr. Brown', 'Homer''s father', false, 'credits'),
+ (478, 'aldrich', 'Alice Aldrich', 'Henry''s mother', true, 'history'),
+ (495, 'aldrich', 'Mary Aldrich', 'Henry''s older sister', false, 'history'),
+ (502, 'aldrich', 'Henry Aldrich', 'Well-meaning, accident-prone teenager of Centerville ("Coming, Mother!")', true, 'history'),
+ (511, 'aldrich', 'Sam Aldrich', 'Henry''s father, a lawyer', true, 'history'),
+ (538, 'aldrich', 'Mrs. Brown', 'Homer''s mother', false, 'credits'),
+ (810, 'barrie-craig', 'Barrie Craig', 'Low-key private eye working alone from a Madison Avenue office', true, 'history'),
+ (472, 'bickersons', 'John Bickerson', 'Exhausted husband who just wants to sleep', true, 'history'),
+ (550, 'bickersons', 'Blanche Bickerson', 'His wife, who keeps him awake with endless complaints', true, 'history'),
+ (756, 'box-13', 'Dan Holiday', 'Mystery novelist who invites adventure through a newspaper ad', true, 'history'),
+ (783, 'box-13', 'Lt. Kling', 'Police lieutenant', false, 'history'),
+ (809, 'box-13', 'Suzy', 'Holiday''s scatterbrained secretary', false, 'credits'),
+ (751, 'broadway-is-my-beat', 'Tom', 'Character in 1949 episodes', false, 'thin'),
+ (754, 'broadway-is-my-beat', 'Danny Clover', 'New York homicide detective whose beat runs from Times Square to Columbus Circle', true, 'history'),
+ (755, 'broadway-is-my-beat', 'Sgt. Gino Tartaglia', 'Clover''s sergeant', false, 'history'),
+ (807, 'broadway-is-my-beat', 'Sgt. Muggavan', 'Clover''s sergeant', false, 'history'),
+ (789, 'bulldog-drummond', 'Captain Hugh "Bulldog" Drummond', 'Former British Army officer turned adventurer and crime fighter', true, 'history'),
+ (750, 'candy-matson', 'Candy Matson', 'San Francisco private eye with a penthouse on Telegraph Hill', true, 'history'),
+ (813, 'candy-matson', 'Rembrandt Watson', 'Candy''s friend and sidekick', false, 'history'),
+ (819, 'candy-matson', 'Ray Mallard', 'Police detective and Candy''s boyfriend', false, 'credits'),
+ (611, 'captain-midnight', 'Agent Kelly', 'Secret Squadron agent SS-11', false, 'credits'),
+ (616, 'captain-midnight', 'Ichabod "Ikky" Mudd', 'The Secret Squadron''s mechanic', false, 'history'),
+ (618, 'captain-midnight', 'Fury Shark', 'Ivan Shark''s daughter and partner in crime', false, 'history'),
+ (626, 'captain-midnight', 'Captain Midnight', 'Aviator Jim "Red" Albright, leader of the Secret Squadron against spies and saboteurs', true, 'history'),
+ (642, 'captain-midnight', 'Chuck Ramsay', 'Teenage member of the Secret Squadron and Captain Midnight''s ward', false, 'history'),
+ (651, 'captain-midnight', 'Joyce Ryan', 'Teenage member of the Secret Squadron', false, 'history'),
+ (652, 'captain-midnight', 'Ivan Shark', 'Captain Midnight''s arch-enemy, master of a criminal spy ring', false, 'history'),
+ (780, 'casey-crime-photographer', 'Captain Logan', 'Police captain', false, 'history'),
+ (806, 'casey-crime-photographer', 'Ethelbert', 'Bartender at the Blue Note café', false, 'credits'),
+ (815, 'casey-crime-photographer', 'Ann Williams', 'Reporter and Casey''s partner and girlfriend', true, 'history'),
+ (837, 'casey-crime-photographer', 'Casey', 'Crime photographer for the Morning Express who solves the cases he shoots', true, 'history'),
+ (614, 'chandu', 'Betty Regent', 'Dorothy Regent''s daughter', false, 'history'),
+ (621, 'chandu', 'Arigne the Spider', 'Villain of the 1948-49 serial', false, 'thin'),
+ (623, 'chandu', 'Roxor', 'Chandu''s arch-enemy, a would-be master of the world', true, 'history'),
+ (624, 'chandu', 'Jeff Burke', 'Character in the 1948 revival', false, 'thin'),
+ (643, 'chandu', 'Bob Regent', 'Dorothy Regent''s son', false, 'history'),
+ (649, 'chandu', 'Frank Chandler (Chandu)', 'American mystic who uses occult powers learned in the East to fight evil', true, 'history'),
+ (650, 'chandu', 'Princess Nadji', 'Egyptian princess who loves Chandu', false, 'history'),
+ (656, 'chandu', 'Dorothy Regent', 'Frank Chandler''s widowed sister', false, 'history'),
+ (787, 'charlie-chan', 'Charlie Chan', 'Honolulu police detective of Earl Derr Biggers''s novels', true, 'history'),
+ (612, 'dangerous-assignment', 'Steve Mitchell', 'American agent sent around the world on secret missions, who also narrates', true, 'credits'),
+ (627, 'dangerous-assignment', 'Ruthie', 'The Commissioner''s secretary', false, 'credits'),
+ (659, 'dangerous-assignment', 'The Commissioner', 'Mitchell''s chief, who hands him each assignment', false, 'history'),
+ (769, 'dick-tracy', 'Dick Tracy', 'Square-jawed police detective of Chester Gould''s comic strip', true, 'history'),
+ (784, 'dick-tracy', 'Junior Tracy', 'Tracy''s adopted son', false, 'history'),
+ (799, 'dick-tracy', 'Pat Patton', 'Tracy''s partner on the force', false, 'history'),
+ (808, 'dick-tracy', 'Tess Trueheart', 'Tracy''s loyal sweetheart', false, 'history'),
+ (829, 'dick-tracy', 'Tania', 'Character played by Beatrice Pons', false, 'thin'),
+ (836, 'dick-tracy', 'Police Chief Brandon', 'Tracy''s chief of police', false, 'history'),
+ (763, 'dragnet', 'Ben Romero', 'Friday''s partner, 1949-1951', false, 'credits'),
+ (812, 'dragnet', 'Sgt. Joe Friday', 'Los Angeles police detective who wants "just the facts"', true, 'history'),
+ (817, 'dragnet', 'Frank Smith', 'Friday''s partner from 1952', false, 'history'),
+ (838, 'dragnet', 'Ed Backstrand', 'Friday''s superior in the first year', false, 'history'),
+ (442, 'duffys-tavern', 'Clancy the cop', 'The neighborhood cop', false, 'credits'),
+ (453, 'duffys-tavern', 'Eddie the waiter', 'The tavern''s wisecracking waiter', false, 'history'),
+ (457, 'duffys-tavern', 'Archie', 'Brash, malaprop-prone manager of the tavern, which its owner Duffy never visits', true, 'history'),
+ (465, 'duffys-tavern', 'Joe Moran', 'Character in 1949 episodes', false, 'thin'),
+ (484, 'duffys-tavern', 'Falstaff Openshaw', 'Pompous poet, a character best known from Fred Allen''s Allen''s Alley', false, 'history'),
+ (529, 'duffys-tavern', 'Clifton Finnegan', 'Dim-witted but good-hearted regular', false, 'history'),
+ (537, 'duffys-tavern', 'Miss Duffy', 'Duffy''s man-hungry daughter', true, 'history'),
+ (771, 'ellery-queen', 'Ellery Queen', 'Mystery writer and amateur detective who challenges listeners to solve the case', true, 'history'),
+ (803, 'ellery-queen', 'Sergeant Velie', 'Inspector Queen''s sergeant', false, 'history'),
+ (820, 'ellery-queen', 'Inspector Richard Queen', 'Ellery''s father, a New York police inspector', true, 'history'),
+ (830, 'ellery-queen', 'Nikki Porter', 'Ellery''s secretary', false, 'history'),
+ (765, 'fat-man', 'Sgt. O''Hara', 'Police sergeant', false, 'history'),
+ (781, 'fat-man', 'Lila North', 'Brad Runyon''s secretary', false, 'history'),
+ (793, 'fat-man', 'Runyon''s mother', 'Brad Runyon''s mother, heard in early episodes', false, 'credits'),
+ (795, 'fat-man', 'Cathy Evans', 'Brad Runyon''s girlfriend', false, 'credits'),
+ (798, 'fat-man', 'Brad Runyon', 'Heavyweight private detective who calls himself the Fat Man', true, 'credits'),
+ (434, 'father-knows-best', 'Kathy Anderson', 'The Andersons'' youngest daughter', false, 'history'),
+ (458, 'father-knows-best', 'Margaret Anderson', 'Jim''s wife and the family''s steady center', true, 'history'),
+ (498, 'father-knows-best', 'Betty Anderson', 'The Andersons'' teenage daughter', false, 'history'),
+ (503, 'father-knows-best', 'Jim Anderson', 'Insurance agent and patient father of the Anderson family of Springfield', true, 'history'),
+ (516, 'father-knows-best', 'Bud Anderson', 'The Andersons'' son', false, 'history'),
+ (431, 'fibber-mcgee-and-molly', 'Beulah', 'The McGees'' maid, played by Marlin Hurt, whose "Somebody bawl for Beulah?" won her a series of her own', false, 'history'),
+ (432, 'fibber-mcgee-and-molly', 'Horatio K. Boomer', 'Blustering con man with a W. C. Fields manner', false, 'history'),
+ (445, 'fibber-mcgee-and-molly', 'Throckmorton P. Gildersleeve', 'Fibber''s blustering next-door neighbor and sparring partner, until he left in 1941 for his own series, The Great Gildersleeve', false, 'credits'),
+ (449, 'fibber-mcgee-and-molly', 'Ole Swenson', 'Swedish janitor at Fibber''s Elks lodge', false, 'history'),
+ (451, 'fibber-mcgee-and-molly', 'Nick Depopulis', 'Greek restaurateur who mangles his English', false, 'history'),
+ (456, 'fibber-mcgee-and-molly', 'Teeny', 'Precocious neighborhood girl who pesters "Mister" with questions; voiced by Marian Jordan', false, 'history'),
+ (459, 'fibber-mcgee-and-molly', 'Wallace Wimple', 'Meek, henpecked bird-watcher, forever dodging his formidable wife, "Sweetie-face"', false, 'history'),
+ (461, 'fibber-mcgee-and-molly', 'Fred Nitney', 'Fibber''s old vaudeville partner from Starved Rock, Illinois, more often mentioned than heard', false, 'history'),
+ (462, 'fibber-mcgee-and-molly', 'Mayor La Trivia', 'Wistful Vista''s pompous mayor, reduced to sputtering by the McGees'' wordplay', false, 'history'),
+ (479, 'fibber-mcgee-and-molly', 'Sig Wellington', 'Character played by Ransom Sherman in 1940s episodes', false, 'thin'),
+ (497, 'fibber-mcgee-and-molly', 'Mrs. Carstairs', 'Snobbish society lady of Wistful Vista', false, 'history'),
+ (513, 'fibber-mcgee-and-molly', 'Silly Watson', 'Handyman character of the early years', false, 'thin'),
+ (514, 'fibber-mcgee-and-molly', 'Mrs. Uppington', 'Haughty society matron Abigail Uppington, whom Fibber loves to deflate', false, 'history'),
+ (515, 'fibber-mcgee-and-molly', 'Doc Gamble', 'Wistful Vista''s sarcastic doctor, who trades insults with Fibber', false, 'history'),
+ (525, 'fibber-mcgee-and-molly', 'Uncle Dennis', 'Molly''s hard-drinking Uncle Dennis, usually heard about rather than heard', false, 'history'),
+ (526, 'fibber-mcgee-and-molly', 'Fibber McGee', 'Wistful Vista''s tall-tale-telling schemer and husband of Molly, owner of radio''s most famous overstuffed hall closet at 79 Wistful Vista', true, 'history'),
+ (531, 'fibber-mcgee-and-molly', 'Molly McGee', 'Fibber''s patient, sharp-witted wife, who punctures his boasts with "''Tain''t funny, McGee!"', true, 'history'),
+ (533, 'fibber-mcgee-and-molly', 'Foggy Williams', 'Gloomy weather forecaster', false, 'history'),
+ (534, 'fibber-mcgee-and-molly', 'The Old-Timer', 'Garrulous old man who corrects Fibber''s jokes with "That ain''t the way I heered it!"', false, 'history'),
+ (539, 'fibber-mcgee-and-molly', 'Alice Darling', 'Scatterbrained young defense-plant worker who boarded with the McGees during the war', false, 'history'),
+ (542, 'fibber-mcgee-and-molly', 'Lena', 'The McGees'' maid in 1947, after Beulah', false, 'history'),
+ (430, 'goon-show', 'Hercules Grytpype-Thynne', 'Smooth, silky-voiced villain behind the Goons'' troubles', true, 'history'),
+ (438, 'goon-show', 'Neddie Seagoon', 'Gullible, excitable hero of nearly every Goon adventure', true, 'history'),
+ (443, 'goon-show', 'Cinderella', 'Title role in the Goons'' pantomime special', false, 'credits'),
+ (468, 'goon-show', 'Bluebottle', 'Cowardly, squeaky-voiced youth forever being "deaded" by explosions', true, 'history'),
+ (485, 'goon-show', 'Major Bloodnok', 'Cowardly, curry-plagued Indian Army officer, always ready to desert or take a bribe', true, 'history'),
+ (487, 'goon-show', 'Eccles', 'The original Goon: amiable, slow and blissfully idiotic', true, 'history'),
+ (500, 'goon-show', 'Minnie Bannister', 'Henry Crun''s elderly, cracked-voiced companion', false, 'history'),
+ (507, 'goon-show', 'Henry Crun', 'Doddering, absent-minded inventor, companion of Minnie Bannister', false, 'history'),
+ (522, 'goon-show', 'Count Jim Moriarty', 'Grytpype-Thynne''s seedy, starving French accomplice', true, 'history'),
+ (535, 'goon-show', 'Professor Osric Pureheart', 'Inventor character of the early series', false, 'credits'),
+ (439, 'great-gildersleeve', 'Birdie Lee Coggins', 'The family''s wise, devoted housekeeper', true, 'history'),
+ (440, 'great-gildersleeve', 'Leila Ransom', 'Southern belle next door and Gildersleeve''s on-and-off romance', false, 'history'),
+ (460, 'great-gildersleeve', 'Bessie', 'Gildersleeve''s secretary at the water department', false, 'credits'),
+ (469, 'great-gildersleeve', 'Judge Horace Hooker', 'Cantankerous old judge, Gildersleeve''s friend and rival in the Jolly Boys club', false, 'history'),
+ (477, 'great-gildersleeve', 'Katherine Milford', 'One of Gildersleeve''s later romances (1949-50)', false, 'credits'),
+ (483, 'great-gildersleeve', 'Leroy Forrester', 'Gildersleeve''s wisecracking young nephew', true, 'history'),
+ (505, 'great-gildersleeve', 'Bronco Thompson', 'Marjorie''s college sweetheart, later her husband', false, 'history'),
+ (508, 'great-gildersleeve', 'Eve Goodwin', 'Leroy''s school principal, one of Gildersleeve''s romantic interests', false, 'history'),
+ (510, 'great-gildersleeve', 'Paula Winthrop', 'One of Gildersleeve''s romantic interests in the 1950s', false, 'credits'),
+ (519, 'great-gildersleeve', 'Adeline Fairchild', 'Leila Ransom''s cousin and one of Gildersleeve''s romances', false, 'history'),
+ (520, 'great-gildersleeve', 'Floyd Munson', 'The town barber and fellow Jolly Boy', false, 'history'),
+ (524, 'great-gildersleeve', 'Throckmorton P. Gildersleeve', 'Pompous, warm-hearted bachelor and Summerfield''s water commissioner, raising his orphaned niece and nephew', true, 'history'),
+ (532, 'great-gildersleeve', 'Marjorie Forrester', 'Gildersleeve''s teenage niece, who grows up and marries Bronco Thompson', true, 'history'),
+ (549, 'great-gildersleeve', 'Richard Q. Peavey', 'Mild-mannered druggist who answers everything with "Well, now, I wouldn''t say that"', false, 'history'),
+ (551, 'great-gildersleeve', 'Chief Donald Gates', 'Summerfield''s police chief and fellow Jolly Boy', false, 'history'),
+ (775, 'green-hornet', 'Bill Gunnigan', 'Daily Sentinel city editor', false, 'history'),
+ (776, 'green-hornet', 'Kato', 'Reid''s valet and partner, driver of the Black Beauty', true, 'history'),
+ (794, 'green-hornet', 'Britt Reid / The Green Hornet', 'Daily Sentinel publisher Britt Reid, who fights racketeers as the masked Green Hornet', true, 'history'),
+ (804, 'green-hornet', 'Lenore Case', 'Britt Reid''s secretary at the Daily Sentinel', false, 'history'),
+ (814, 'green-hornet', 'Mike Axford', 'Daily Sentinel police reporter and Reid''s bodyguard', false, 'history'),
+ (823, 'green-hornet', 'Ed Lowry', 'Daily Sentinel reporter', false, 'history'),
+ (480, 'hancocks-half-hour', 'Snide', 'Nasal-voiced pest of the early series, one of many minor characters Kenneth Williams played', false, 'credits'),
+ (482, 'hancocks-half-hour', 'Bill Kerr', 'Hancock''s slow-witted Australian lodger', false, 'credits'),
+ (492, 'hancocks-half-hour', 'Anthony Aloysius St John Hancock', 'Pompous, hard-up comedian of 23 Railway Cuttings, East Cheam', true, 'history'),
+ (493, 'hancocks-half-hour', 'Griselda Pugh', 'Hancock''s secretary in series 4-5', false, 'credits'),
+ (518, 'hancocks-half-hour', 'Sid James', 'Hancock''s shady friend, always working a con', true, 'credits'),
+ (437, 'house-of-unspeakable-secrets', 'Brigit', 'Character in the 1967 serial', false, 'thin'),
+ (455, 'house-of-unspeakable-secrets', 'Nicolette', 'Character in the 1967 serial', false, 'thin'),
+ (473, 'house-of-unspeakable-secrets', 'Lord Dulane', 'Character in the 1967 serial', false, 'thin'),
+ (475, 'house-of-unspeakable-secrets', 'Hilaire', 'Fashionable Mayfair hairdresser whose society clients confide their secrets, and who leads a double life as a secret agent', true, 'credits'),
+ (476, 'house-of-unspeakable-secrets', 'Zoe Bellamy', 'Character in the 1967 serial', false, 'thin'),
+ (486, 'house-of-unspeakable-secrets', 'Lady Dulane', 'Character in the 1967 serial', false, 'thin'),
+ (491, 'house-of-unspeakable-secrets', 'Weber', 'Character in the 1967 serial', false, 'thin'),
+ (506, 'house-of-unspeakable-secrets', 'Selby', 'Character in the 1967 serial', false, 'thin'),
+ (512, 'house-of-unspeakable-secrets', 'Caresse', 'Character in the 1967 serial', false, 'thin'),
+ (26, 'i-love-a-mystery', 'Miss Brooks', 'Character in The Brooks Kidnapping (1940)', false, 'credits'),
+ (27, 'i-love-a-mystery', 'Jerry Booker', 'Secretary at the A-1 Detective Agency in many serials, 1941-1952', false, 'credits'),
+ (28, 'i-love-a-mystery', 'the monster', 'The creature in The Monster in the Mansion', false, 'credits'),
+ (29, 'i-love-a-mystery', 'Reggie York', null, true, 'credits'),
+ (30, 'i-love-a-mystery', 'Holy Joe', 'Character in The Pirate Loot of the Island of Skulls', false, 'credits'),
+ (31, 'i-love-a-mystery', 'Amy Simpson', 'Character in The Widow with the Amputation', false, 'credits'),
+ (32, 'i-love-a-mystery', 'Jefferson Monk', 'Title figure of The Decapitation of Jefferson Monk', false, 'credits'),
+ (33, 'i-love-a-mystery', 'China Doll', 'Character in Secret Passage to Death', false, 'credits'),
+ (34, 'i-love-a-mystery', 'a gangster', 'Gangster in Terror of Frozen-Corpse Lodge', false, 'credits'),
+ (35, 'i-love-a-mystery', 'Ellen Monk', 'Member of the Monk household (The Decapitation of Jefferson Monk)', false, 'credits'),
+ (36, 'i-love-a-mystery', 'Benny Benjamin', 'Character in Eight Kinds of Murder', false, 'credits'),
+ (37, 'i-love-a-mystery', 'Satin Mitchell', 'Character in Eight Kinds of Murder', false, 'credits'),
+ (38, 'i-love-a-mystery', 'Michael', 'Recurring character in three 1943-44 serials (The Twenty Traitors of Timbuktu, The Thing Wouldn''t Die, The Corpse in Compartment C)', false, 'credits'),
+ (39, 'i-love-a-mystery', 'Sunny Richards', 'Character in The San Diego Murders and Temple of Vampires', false, 'credits'),
+ (40, 'i-love-a-mystery', 'Terry Burke', 'Recurring character in the 1944 CBS serials (Bride of the Werewolf, Find Elsa Holberg, Dead or Alive, Temple of Vampires)', false, 'credits'),
+ (41, 'i-love-a-mystery', 'J. Archibald Hanley', 'Character in The Snake with the Diamond Eyes', false, 'credits'),
+ (42, 'i-love-a-mystery', 'Sir Richard Coyle', 'Title figure of The Deadly Sin of Richard Coyle', false, 'credits'),
+ (43, 'i-love-a-mystery', 'Jack Dempsey Ross', 'Character in The Battle of the Century', false, 'credits'),
+ (44, 'i-love-a-mystery', 'Judy French', 'Character in You Can''t Pin a Murder on Nevada and The Corpse in Compartment C, Car Seventy-Six', false, 'credits'),
+ (45, 'i-love-a-mystery', 'Jack Packard', null, true, 'credits'),
+ (46, 'i-love-a-mystery', 'Mary Kay Brown', 'Secretary at the A-1 Detective Agency in the 1944 CBS serials and some 1951 Mutual productions', false, 'credits'),
+ (47, 'i-love-a-mystery', 'Lee Taw Ming', 'The Chinatown girl at the heart of The Girl in the Gilded Cage, daughter of Mr. Lee', false, 'credits'),
+ (48, 'i-love-a-mystery', 'Charity Martin and the airline stewardess', 'Double role in The Thing That Cries in the Night (1949)', false, 'credits'),
+ (49, 'i-love-a-mystery', 'Doc Long', null, true, 'credits'),
+ (762, 'jeff-regan', 'Lieutenant Santucci', 'Police lieutenant', false, 'history'),
+ (774, 'jeff-regan', 'Anthony J. Lyon', 'Head of the International Detective Bureau and Regan''s boss', false, 'history'),
+ (818, 'jeff-regan', 'Joe Canto', 'Character in 1948-50 episodes', false, 'thin'),
+ (824, 'jeff-regan', 'Jeff Regan', 'Hard-boiled private eye working for the International Detective Bureau', true, 'history'),
+ (770, 'johnny-dollar', 'Johnny Dollar', 'Freelance insurance investigator with an "action-packed expense account"', true, 'history'),
+ (788, 'let-george-do-it', 'George Valentine', 'Private eye who takes cases from anyone answering his classified ad', true, 'history'),
+ (797, 'let-george-do-it', 'Brooksie', 'George''s secretary and girlfriend', false, 'history'),
+ (446, 'life-of-riley', 'Jim Gillis', 'Riley''s neighbor and co-worker, who loves to needle him', false, 'history'),
+ (447, 'life-of-riley', 'Babs Riley', 'The Rileys'' teenage daughter', true, 'history'),
+ (448, 'life-of-riley', 'Tiger', 'Junior''s dog', false, 'credits'),
+ (450, 'life-of-riley', 'Junior Riley', 'The Rileys'' son', true, 'history'),
+ (466, 'life-of-riley', 'Riley''s mother-in-law', 'Peg''s mother, Riley''s mother-in-law', false, 'credits'),
+ (488, 'life-of-riley', 'Chester A. Riley', 'Blundering, big-hearted aircraft riveter and family man, forever declaring "What a revoltin'' development this is!"', true, 'history'),
+ (489, 'life-of-riley', 'Riley''s father', 'Riley''s father, heard in one episode', false, 'credits'),
+ (528, 'life-of-riley', 'Waldo Binney', 'Riley''s dim-witted friend', false, 'history'),
+ (541, 'life-of-riley', 'Honeybee Gillis', 'Jim Gillis''s wife', false, 'history'),
+ (543, 'life-of-riley', 'Peg Riley', 'Riley''s patient, level-headed wife', true, 'history'),
+ (544, 'life-of-riley', 'Uncle Baxter', 'Riley''s Uncle Baxter, an occasional visitor', false, 'thin'),
+ (547, 'life-of-riley', 'Digby "Digger" O''Dell', 'The friendly undertaker, who signs off with "Cheerio, I''d better be shoveling off"', false, 'history'),
+ (548, 'life-of-riley', 'Mr. Stevenson', 'Riley''s boss at the plant', false, 'credits'),
+ (779, 'line-up', 'Lt. Ben Guthrie', 'Veteran police lieutenant', true, 'history'),
+ (796, 'line-up', 'Sgt. Matt Grebb', 'Guthrie''s sergeant', true, 'history'),
+ (607, 'little-orphan-annie', 'Joe Corntassel', 'Annie''s farm-boy friend', false, 'history'),
+ (613, 'little-orphan-annie', 'Mr. Bonds', 'Character played by Ken Christy', false, 'thin'),
+ (632, 'little-orphan-annie', 'Annie', 'Plucky orphan of Harold Gray''s comic strip, with her dog Sandy', true, 'history'),
+ (647, 'little-orphan-annie', 'Daddy Warbucks', 'Annie''s wealthy guardian', false, 'history'),
+ (441, 'maisie', 'Mrs. Kennedy', 'Character played by Bea Benaderet and Elvia Allman', false, 'thin'),
+ (474, 'maisie', 'Eddie Jordan', 'Character in the syndicated series, 1949-53', false, 'credits'),
+ (481, 'maisie', 'Maisie Ravier', 'Wisecracking Brooklyn showgirl with a soft heart', true, 'history'),
+ (625, 'man-called-x', 'Ken Thurston', 'American intelligence agent sent on dangerous missions abroad', true, 'history'),
+ (633, 'man-called-x', 'Pegon Zellschmidt', 'Thurston''s comic sidekick, who always has a "cousin" wherever they land', true, 'history'),
+ (777, 'mm-north', 'Jerry North', 'Book publisher who keeps stumbling onto murders with his wife', true, 'history'),
+ (782, 'mm-north', 'Pam North', 'Jerry''s wife, the more inquisitive half of the sleuthing couple', true, 'history'),
+ (757, 'mr-district-attorney', 'Voice of the Law', 'The voice that recites the district attorney''s oath at the opening', false, 'history'),
+ (767, 'mr-district-attorney', 'Mr. District Attorney', 'Crusading district attorney, "champion of the people, defender of truth"', true, 'history'),
+ (811, 'mr-district-attorney', 'Len Harrington', 'The D.A.''s investigator', false, 'history'),
+ (827, 'mr-district-attorney', 'Miss Rand', 'The D.A.''s secretary in early episodes', false, 'thin'),
+ (835, 'mr-district-attorney', 'Edith Miller', 'The D.A.''s secretary throughout the run', false, 'credits'),
+ (772, 'mr-keen', 'Mr. Keen', 'Kindly old investigator who finds missing people', true, 'history'),
+ (778, 'mr-keen', 'Mike Clancy', 'Mr. Keen''s Irish assistant', false, 'history'),
+ (463, 'my-favorite-husband', 'Liz Cooper', 'Scatterbrained, loving wife of banker George Cooper (Liz Cugat until 1949)', true, 'credits'),
+ (490, 'my-favorite-husband', 'Leticia Cooper', 'George''s mother', false, 'history'),
+ (494, 'my-favorite-husband', 'Katy', 'The Coopers'' maid', false, 'credits'),
+ (509, 'my-favorite-husband', 'Iris Atterbury', 'Rudolph Atterbury''s wife and Liz''s friend', false, 'history'),
+ (545, 'my-favorite-husband', 'George Cooper', 'Liz''s long-suffering banker husband (George Cugat until 1949)', true, 'credits'),
+ (546, 'my-favorite-husband', 'Rudolph Atterbury', 'George''s boss at the bank', false, 'history'),
+ (761, 'nero-wolfe', 'Inspector Cramer', 'NYPD homicide inspector who resents needing Wolfe', false, 'history'),
+ (821, 'nero-wolfe', 'Nero Wolfe', 'Rex Stout''s orchid-growing genius detective, who never leaves his brownstone if he can help it', true, 'history'),
+ (833, 'nero-wolfe', 'Archie Goodwin', 'Wolfe''s legman and assistant', true, 'history'),
+ (435, 'our-miss-brooks', 'Walter Denton', 'Madison High student who drives Miss Brooks to school', true, 'history'),
+ (464, 'our-miss-brooks', 'Connie Brooks', 'Wisecracking, underpaid English teacher at Madison High', true, 'history'),
+ (496, 'our-miss-brooks', 'Harriet Conklin', 'Mr. Conklin''s daughter, Walter Denton''s girlfriend', false, 'history'),
+ (499, 'our-miss-brooks', 'Stretch Snodgrass', 'Madison High''s slow-witted athlete', false, 'history'),
+ (517, 'our-miss-brooks', 'Daisy Enright', 'Miss Brooks''s rival on the faculty', false, 'history'),
+ (523, 'our-miss-brooks', 'Osgood Conklin', 'Madison High''s blustering, bombastic principal', true, 'history'),
+ (527, 'our-miss-brooks', 'Martha Conklin', 'Mr. Conklin''s wife', false, 'history'),
+ (530, 'our-miss-brooks', 'Philip Boynton', 'Shy biology teacher whom Miss Brooks pines for', true, 'history'),
+ (540, 'our-miss-brooks', 'Margaret Davis', 'Miss Brooks''s dotty landlady', false, 'credits'),
+ (436, 'ozzie-and-harriet', 'Emmy Lou', 'Teenage girl from the neighborhood', false, 'history'),
+ (444, 'ozzie-and-harriet', 'Ricky Nelson', 'The Nelsons'' younger son; played by Henry Blair until Ricky joined the cast himself in 1949', true, 'credits'),
+ (452, 'ozzie-and-harriet', 'Ozzie Nelson', 'Bandleader Ozzie Nelson, playing a genial, easily flustered version of himself', true, 'credits'),
+ (454, 'ozzie-and-harriet', 'Roger', 'Character played by Dink Trout', false, 'thin'),
+ (501, 'ozzie-and-harriet', 'David Nelson', 'The Nelsons'' elder son; played by actors until David joined the cast himself in 1949', true, 'credits'),
+ (504, 'ozzie-and-harriet', 'Gloria', 'The Nelsons'' maid', false, 'history'),
+ (521, 'ozzie-and-harriet', 'Thorny Thornberry', 'The Nelsons'' next-door neighbor', false, 'history'),
+ (536, 'ozzie-and-harriet', 'Harriet Nelson', 'Singer Harriet Nelson, playing the family''s level-headed version of herself', true, 'credits'),
+ (552, 'ozzie-and-harriet', 'Harriet''s mother', 'Harriet''s mother', false, 'credits'),
+ (791, 'pat-novak', 'Jocko Madigan', 'Disgraced former doctor and waterfront drunk, Novak''s only friend', false, 'history'),
+ (822, 'pat-novak', 'Inspector Hellman', 'Police inspector forever trying to pin the murders on Novak', false, 'history'),
+ (831, 'pat-novak', 'Pat Novak', 'Waterfront man for hire in San Francisco who keeps landing in murder cases', true, 'history'),
+ (753, 'perry-mason', 'Della Street', 'Perry Mason''s secretary', false, 'history'),
+ (800, 'perry-mason', 'Paul Drake', 'Private detective who works for Mason', false, 'history'),
+ (816, 'perry-mason', 'Lieutenant Tragg', 'Police lieutenant and Mason''s adversary', false, 'history'),
+ (825, 'perry-mason', 'Perry Mason', 'Erle Stanley Gardner''s defense attorney', true, 'history'),
+ (828, 'philip-marlowe', 'Philip Marlowe', 'Raymond Chandler''s Los Angeles private eye', true, 'history'),
+ (758, 'richard-diamond', 'Helen Asher', 'Diamond''s wealthy Park Avenue girlfriend', false, 'history'),
+ (768, 'richard-diamond', 'Francis', 'Helen Asher''s butler', false, 'credits'),
+ (786, 'richard-diamond', 'Otis', 'Lt. Levinson''s slow-witted sergeant', false, 'credits'),
+ (801, 'richard-diamond', 'Richard Diamond', 'Wisecracking ex-cop turned private eye, who closes his cases with a song', true, 'history'),
+ (826, 'richard-diamond', 'Lt. Walt Levinson', 'Diamond''s friend on the police force', false, 'history'),
+ (617, 'rocky-jordan', 'Captain Sam Sabaaya', 'Cairo police captain and Rocky''s friend', true, 'history'),
+ (654, 'rocky-jordan', 'Sergeant Greco', 'Cairo police sergeant', false, 'thin'),
+ (655, 'rocky-jordan', 'Rocky Jordan', 'American owner of the Café Tambourine in Cairo, forever drawn into intrigue', true, 'history'),
+ (660, 'rocky-jordan', 'Chris', 'Bartender at the Café Tambourine', false, 'credits'),
+ (752, 'sam-spade', 'Effie Perine', 'Spade''s secretary, to whom he dictates each case', true, 'credits'),
+ (805, 'sam-spade', 'Sam Spade', 'Dashiell Hammett''s San Francisco private eye', true, 'history'),
+ (785, 'sherlock-holmes', 'Sherlock Holmes', 'The great consulting detective of Baker Street', true, 'history'),
+ (792, 'sherlock-holmes', 'Dr. Watson', 'Holmes''s friend and chronicler', true, 'history'),
+ (832, 'sherlock-holmes', 'Mrs. Hudson', 'Holmes and Watson''s landlady at 221B Baker Street', false, 'history'),
+ (608, 'superman', 'Beany Martin', 'Daily Planet copy boy', false, 'history'),
+ (615, 'superman', 'June Anderson', 'Character in the 1940 episodes', false, 'thin'),
+ (619, 'superman', 'Jor-El', 'Superman''s father on Krypton, heard in the opening episodes', false, 'history'),
+ (628, 'superman', 'Lara', 'Superman''s mother on Krypton, heard in the opening episodes', false, 'history'),
+ (629, 'superman', 'Perry White', 'Editor of the Daily Planet; the radio series introduced him', true, 'history'),
+ (630, 'superman', 'Keno', 'Character in the 1940 episodes', false, 'thin'),
+ (634, 'superman', 'Alfred Pennyworth', 'Batman''s butler', false, 'history'),
+ (636, 'superman', 'Superman / Clark Kent', 'The Man of Steel from the planet Krypton, living in Metropolis as mild-mannered Daily Planet reporter Clark Kent', true, 'history'),
+ (637, 'superman', 'Lois Lane', 'Daily Planet reporter and Clark Kent''s colleague', true, 'history'),
+ (638, 'superman', 'Jimmy Olsen', 'Daily Planet copy boy; the radio series introduced him', true, 'history'),
+ (640, 'superman', 'Robin', 'Batman''s young partner', false, 'history'),
+ (644, 'superman', 'Ro-Zan', 'Kryptonian heard in the opening episodes (1940)', false, 'thin'),
+ (646, 'superman', 'Inspector Henderson', 'Metropolis police inspector', false, 'history'),
+ (648, 'superman', 'Captain Anderson', 'Character in the 1940 episodes', false, 'thin'),
+ (653, 'superman', 'Batman', 'The caped crusader, who teamed up with Superman in guest appearances from 1945', false, 'history'),
+ (764, 'tales-of-the-texas-rangers', 'Jace Pearson', 'Texas Ranger whose cases are drawn from real Rangers files', true, 'history'),
+ (610, 'tarzan', 'Tarzan', 'Edgar Rice Burroughs''s jungle lord, raised by apes', true, 'history'),
+ (657, 'tarzan', 'Jane Parker', 'Tarzan''s companion', true, 'history'),
+ (766, 'the-saint', 'Simon Templar', 'Gentleman adventurer Simon Templar, "the Robin Hood of modern crime"', true, 'history'),
+ (773, 'the-saint', 'Patricia Holm', 'Templar''s companion', false, 'history'),
+ (790, 'the-saint', 'Louie', 'The Saint''s cab driver', false, 'credits'),
+ (802, 'the-saint', 'Hoppy', 'Templar''s dim-witted, loyal henchman', false, 'history'),
+ (834, 'the-saint', 'Inspector Fernack', 'New York police inspector forever trying to pin something on Templar', false, 'history'),
+ (759, 'thin-man', 'Nora Charles', 'Nick''s witty wife and partner in sleuthing', true, 'history'),
+ (760, 'thin-man', 'Nick Charles', 'Retired detective who solves murders between cocktails', true, 'history');
+
+do $$ begin
+  if exists (select 1 from _cd x left join crv.show_character c on c.character_id = x.character_id and c.character_name = x.name
+               left join crv.show s on s.show_id = c.show_id and s.slug = x.slug
+              where s.show_id is null) then
+    raise exception 'V0060: a character id does not match its show and name: %',
+      (select string_agg(x.character_id::text, ', ') from _cd x left join crv.show_character c on c.character_id = x.character_id and c.character_name = x.name
+         left join crv.show s on s.show_id = c.show_id and s.slug = x.slug where s.show_id is null);
+  end if;
+end $$;
+
+update crv.show_character c
+   set description = x.description
+  from _cd x
+ where c.character_id = x.character_id and x.description is not null
+   and (c.description is null or btrim(c.description) = '');
+
+update crv.show_character c
+   set is_main = true
+  from _cd x
+ where c.character_id = x.character_id and x.is_main and not c.is_main;
+
+-- citations: history -> the show's own reference page (the source of its summary); otherwise RadioGOLDINdex
+insert into crv.citation (source_id, table_name, record_id, column_name, confidence, notes)
+select coalesce(case when x.basis = 'history' then
+         (select min(ci.source_id) from crv.citation ci join crv.show s on s.show_id::text = ci.record_id
+           where ci.table_name = 'show' and ci.column_name = 'summary' and ci.is_active and s.slug = x.slug) end,
+       (select source_id from crv.reference_source where title = 'RadioGOLDINdex' and is_active order by source_id limit 1)),
+       'show_character', x.character_id::text, 'description',
+       case x.basis when 'thin' then 'possible' else 'probable' end,
+       case x.basis when 'history' then 'V0060: written from well-known radio history; for review'
+                    when 'thin' then 'V0060: little is known; describes only what the credits show'
+                    else 'V0060: from CRV credit notes and serial data' end
+  from _cd x
+ where x.description is not null
+   and not exists (select 1 from crv.citation ci where ci.table_name = 'show_character' and ci.record_id = x.character_id::text
+                     and ci.column_name = 'description' and ci.is_active);
+
+do $$ begin
+  if exists (select 1 from crv.show_character c join crv.show s using (show_id)
+              where c.is_active and s.is_active and (c.description is null or btrim(c.description) = '')) then
+    raise exception 'V0060: a character still has no description: %',
+      (select string_agg(c.character_id::text, ', ') from crv.show_character c join crv.show s using (show_id)
+        where c.is_active and s.is_active and (c.description is null or btrim(c.description) = ''));
+  end if;
+  if exists (select 1 from _cd x join crv.show_character c using (character_id) where x.is_main and not c.is_main) then
+    raise exception 'V0060: a main character was not flagged';
+  end if;
+end $$;
+
+select crv.queue_rebuild('show', x, 'character descriptions (V0060)') from unnest(array['adventures-of-topper', 'aldrich', 'barrie-craig', 'bickersons', 'box-13', 'broadway-is-my-beat', 'bulldog-drummond', 'candy-matson', 'captain-midnight', 'casey-crime-photographer', 'chandu', 'charlie-chan', 'dangerous-assignment', 'dick-tracy', 'dragnet', 'duffys-tavern', 'ellery-queen', 'fat-man', 'father-knows-best', 'fibber-mcgee-and-molly', 'goon-show', 'great-gildersleeve', 'green-hornet', 'hancocks-half-hour', 'house-of-unspeakable-secrets', 'i-love-a-mystery', 'jeff-regan', 'johnny-dollar', 'let-george-do-it', 'life-of-riley', 'line-up', 'little-orphan-annie', 'maisie', 'man-called-x', 'mm-north', 'mr-district-attorney', 'mr-keen', 'my-favorite-husband', 'nero-wolfe', 'our-miss-brooks', 'ozzie-and-harriet', 'pat-novak', 'perry-mason', 'philip-marlowe', 'richard-diamond', 'rocky-jordan', 'sam-spade', 'sherlock-holmes', 'superman', 'tales-of-the-texas-rangers', 'tarzan', 'the-saint', 'thin-man']) x;
+
+commit;
