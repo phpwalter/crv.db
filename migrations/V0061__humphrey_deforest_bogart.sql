@@ -13,7 +13,7 @@ update crv.person set full_name = 'Humphrey DeForest Bogart', given_name = 'Hump
  where person_id = 58 and full_name <> 'Humphrey DeForest Bogart';
 
 insert into crv.person_alias (person_id, alias_name, alias_type_id)
-select 58, v.alias, (select alias_type_id from crv.person_alias_type where type_name = v.code)
+select 58, v.alias, (select alias_type_id from crv.person_alias_type where code = v.code)
   from (values ('Humphrey Bogart', 'stage_name'), ('Bogie', 'nickname')) as v(alias, code)
  where not exists (select 1 from crv.person_alias a where a.person_id = 58 and lower(a.alias_name) = lower(v.alias) and a.is_active);
 
