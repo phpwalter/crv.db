@@ -186,7 +186,7 @@ begin
          select episode_id, p, least(p, 40) as k from ep where p > 0),
        rows_ as (
          select k.episode_id, k.p, k.k, g.i,
-                (current_date - 1 - floor((g.i - 1) * (730.0 / k.k) + random() * greatest(730.0 / k.k - 1, 0)))::date as day
+                (current_date - 1 - floor((g.i - 1) * (730.0 / k.k) + random() * greatest(730.0 / k.k - 1, 0))::integer) as day
            from k, generate_series(1, k.k) as g(i)),
        split as (
          select episode_id, day, (p / k) + case when i = 1 then p % k else 0 end as plays from rows_)
