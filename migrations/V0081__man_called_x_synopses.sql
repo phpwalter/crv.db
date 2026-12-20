@@ -2,7 +2,7 @@
 --
 -- 108 synopses, in our own words, from The Great Detectives of Old Time Radio (The Man Called X podcast, one-line
 -- episode summaries; RadioGOLDINdex notes on oldtimeradiodownloads for #1, #4, #47, #48). Matched by date and
--- story; existing titles (Walter's logs) are kept. Titles filled where missing: #10, #26, #66.
+-- story; existing titles (Walter's logs) are kept. Titles filled where missing: #1, #2, #4, #10, #26, #66.
 -- #84 and #93 restage #48 and #42 (linked with remake_of_episode_id).
 -- For Walter (not changed):
 --   * #92 (December 16, 1950) is titled "Belgium Congo", but The Great Detectives has "Red Messenger" (Australia)
@@ -146,7 +146,7 @@ update crv.episode e set synopsis = y.synopsis
   from _sy y where e.episode_id = y.episode_id and e.show_id = 96 and coalesce(btrim(e.synopsis), '') = '';
 
 update crv.episode e set title = t.title
-  from (values (17807, 'Mystery of the Indian Legend'), (17823, 'The Throne of Tay-Ninh'), (17863, 'Siam Tin Deposits')) as t(id, title)
+  from (values (17798, 'The Quinine Contract'), (17799, 'Stolen Diamonds'), (17801, 'The Stolen Lavalier'), (17807, 'Mystery of the Indian Legend'), (17823, 'The Throne of Tay-Ninh'), (17863, 'Siam Tin Deposits')) as t(id, title)
  where e.episode_id = t.id and e.show_id = 96 and coalesce(btrim(e.title), '') = '';
 
 update crv.episode e set remake_of_episode_id = m.orig,
@@ -162,7 +162,7 @@ select r.source_id, 'episode', y.episode_id::text, c.col, 'probable'
    and not exists (select 1 from crv.citation x where x.source_id = r.source_id and x.table_name = 'episode' and x.record_id = y.episode_id::text and x.column_name = c.col and x.is_active);
 insert into crv.citation (source_id, table_name, record_id, column_name, confidence)
 select r.source_id, 'episode', t.id::text, 'title', 'probable'
-  from (values (17807), (17823), (17863)) as t(id), crv.reference_source r
+  from (values (17798), (17799), (17801), (17807), (17823), (17863)) as t(id), crv.reference_source r
  where r.title = 'The Great Detectives of Old Time Radio: The Man Called X' and r.is_active
    and not exists (select 1 from crv.citation x where x.source_id = r.source_id and x.table_name = 'episode' and x.record_id = t.id::text and x.column_name = 'title' and x.is_active);
 
