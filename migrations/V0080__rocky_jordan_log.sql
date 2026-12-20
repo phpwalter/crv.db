@@ -190,12 +190,12 @@ update crv.episode e set episode_number = 97 + r.rn
  where e.episode_id = r.episode_id and e.episode_number is distinct from 97 + r.rn;
 
 -- 5. Network runs
-update crv.show_network_run set last_aired = date '1951-08-29' where show_network_run_id = 156 and last_aired < date '1951-08-29';
-update crv.show_network_run set first_aired = date '1952-10-13' where show_network_run_id = 155 and first_aired > date '1952-10-13';
-update crv.show_network_run set last_aired = date '1953-06-26' where show_network_run_id = 154 and last_aired < date '1953-06-26';
-insert into crv.show_network_run (show_id, network_id, first_aired, first_aired_precision, last_aired, last_aired_precision, airing_type, frequency, notes)
+update crv.show_network_run set end_date = date '1951-08-29' where run_id = 156 and end_date < date '1951-08-29';
+update crv.show_network_run set start_date = date '1952-10-13' where run_id = 155 and start_date > date '1952-10-13';
+update crv.show_network_run set end_date = date '1953-06-26' where run_id = 154 and end_date < date '1953-06-26';
+insert into crv.show_network_run (show_id, network_id, start_date, start_precision, end_date, end_precision, transmission_type, frequency, notes)
 select 17, 4, date '1952-07-06', 'day', date '1952-09-07', 'day', 'original', 'weekly', 'CBS, summer 1952 (Haendiges, otrDoc, OTRR; not found in the Los Angeles Times by Mystery*File)'
- where not exists (select 1 from crv.show_network_run where show_id = 17 and first_aired = date '1952-07-06' and is_active);
+ where not exists (select 1 from crv.show_network_run where show_id = 17 and start_date = date '1952-07-06' and is_active);
 
 -- 6. Credits: George Raft on his audition; Jack Moyles on the 1952-53 run (Mystery*File)
 insert into crv.episode_credit (episode_id, person_id, role_id, billing_order)
