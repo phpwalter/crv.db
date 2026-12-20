@@ -2,7 +2,7 @@
 --
 -- Titles: the OTRR series log (1948-50 CBS West Coast #1-97, 1951 CBS summer run), filled in only where an
 -- episode has no title; existing titles (from Walter's files) are kept. The numbering matches the OTRR log.
--- Synopses: 88, in our own words, from The Great Detectives of Old Time Radio (Rocky Jordan podcast, one-line
+-- Synopses: 92 (88 of #1-97, plus four 1951 shows), in our own words, from The Great Detectives of Old Time Radio (Rocky Jordan podcast, one-line
 -- episode summaries). No plot found for #3 Dressed to Kill or #13 Black Ink (both circulate); #5, #9, #18, #28,
 -- #57, #59, #60 are not known to survive. 1951: #98, #102, #103, #105 have no known title.
 -- Repeats: #92, #94, #96 restage the stories of #36, #32 and #7 (new live performances; the 1950 summaries
@@ -264,7 +264,7 @@ update crv.episode e set notes = concat_ws(' ', e.notes, 'V0080: The Great Detec
    and coalesce(e.notes, '') not like '%V0080: The Great Detectives and Wikipedia swap%';
 
 do $$ begin
-  if (select count(*) from crv.episode e join crv.show s using (show_id) where s.slug = 'rocky-jordan' and e.is_active and coalesce(btrim(e.synopsis), '') <> '') < 88 then
+  if (select count(*) from crv.episode e join crv.show s using (show_id) where s.slug = 'rocky-jordan' and e.is_active and coalesce(btrim(e.synopsis), '') <> '') < 92 then
     raise exception 'V0080: Rocky Jordan synopses incomplete';
   end if;
   if exists (select 1 from crv.episode e join crv.show s using (show_id) where s.slug = 'rocky-jordan' and e.episode_number between 1 and 97 and e.is_active and coalesce(btrim(e.title), '') = '') then
