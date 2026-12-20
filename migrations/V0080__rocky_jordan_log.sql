@@ -1,19 +1,25 @@
--- V0080: Rocky Jordan episode log (Walter, 2026-12-20: "proceed to next batch"; Adventure, logged shows)
+-- V0080: Rocky Jordan episode log (Walter, 2026-12-20: "proceed to next batch"; then "follow The Great Detectives
+-- and Wikipedia", "use Jack Moyles, with reference", "add what you can")
 --
--- Titles: the OTRR series log (1948-50 CBS West Coast #1-97, 1951 CBS summer run), filled in only where an
--- episode has no title; existing titles (from Walter's files) are kept. The numbering matches the OTRR log.
--- Synopses: 92 (88 of #1-97, plus four 1951 shows), in our own words, from The Great Detectives of Old Time Radio (Rocky Jordan podcast, one-line
--- episode summaries). No plot found for #3 Dressed to Kill or #13 Black Ink (both circulate); #5, #9, #18, #28,
--- #57, #59, #60 are not known to survive. 1951: #98, #102, #103, #105 have no known title.
--- Repeats: #92, #94, #96 restage the stories of #36, #32 and #7 (new live performances; the 1950 summaries
--- differ in detail), so they keep their own numbers and are linked with remake_of_episode_id.
--- For Walter (not changed):
---   * #29/#30: the OTRR log (and this log) has Desert Betrayal on May 22 and The Makeup Man on May 29, 1949;
---     The Great Detectives and Wikipedia have them the other way round.
---   * The 1952-53 run (#106-#110): OTRR credits George Raft; Mystery*File (Broadcasting, Oct 1952) says Jack
---     Moyles on the Columbia Pacific Network.
---   * Not in this log: the George Raft audition of March 28, 1951 (The Man from Damascus, circulates), the 1951
---     shows of July 18 and August 29, and most of the 1952-53 run.
+-- Synopses: 92, in our own words, from The Great Detectives of Old Time Radio (Rocky Jordan podcast, one-line
+-- episode summaries): 88 of #1-97 and four 1951 shows. None found for #3 Dressed to Kill or #13 Black Ink; #5, #9,
+-- #18, #28, #57, #59, #60 are not known to survive. #29 The Make Up Man (May 22, 1949) and #30 Desert Betrayal
+-- (May 29) follow The Great Detectives and Wikipedia, as this log (Haendiges) already did; OTRR has them reversed.
+-- Repeats: #92, #94, #96 restage the stories of #36, #32, #7 (new performances), linked by remake_of_episode_id.
+--
+-- Added from Walter's Jerry Haendiges and otrDoc logs (OTRR agrees):
+--   * George Raft's audition, March 28, 1951, The Man from Damascus (survives), unnumbered.
+--   * 1951: July 18 (log #4; until now a rebroadcast of June 27, switched off) and August 29 (log #10; only the
+--     Los Angeles Times lists it, per Mystery*File).
+--   * 1952 summer run, July 6 - September 7, 10 shows, titles unknown. Mystery*File found no Rocky Jordan in the
+--     Los Angeles Times between August 29, 1951 and October 13, 1952; noted on each.
+--   * 1952-53 run, October 13, 1952 - June 26, 1953 (Mondays, then Fridays from January 16, 1953): the 32 shows
+--     not yet in this log; otrDoc titles February 20, 1953 "Four Meetings".
+--   * The second 1955 audition (two 15-minute shows, August 25, 1955).
+--   Existing titles for 1951-53 shows (from earlier imports) are kept.
+-- Episodes after #97 are renumbered in date order: 1951 #98-107, summer 1952 #108-117, 1952-53 #118-154.
+-- 1952-53 star: Jack Moyles, cited to Mystery*File (Broadcasting, October 6, 1952: Rainier Brewing on the Columbia
+-- Pacific Network from October 13, 1952); the OTRR log names George Raft.
 -- Safe to run more than once.
 
 begin;
@@ -28,110 +34,8 @@ select 4, v.t, v.u, date '2026-12-20' from (values
 ) as v(t, u)
  where not exists (select 1 from crv.reference_source r where r.title = v.t and r.is_active);
 
-drop table if exists _ti, _sy;
-create temp table _ti (num int, title text) on commit drop;
-insert into _ti values
- (1, 'The Bartered Bridegroom'),
- (2, 'Count Me Out'),
- (3, 'Dressed to Kill'),
- (4, 'The Man in the Morgue'),
- (5, 'A Letter from Higgins'),
- (6, 'Strangers Three'),
- (7, 'Ace High Straight'),
- (8, 'Up in Flames'),
- (9, 'Yesterday''s Santa'),
- (10, 'Death in the Sand'),
- (11, 'Escapade with Paula'),
- (12, 'The Case of the Sleepy Camel'),
- (13, 'Black Ink'),
- (14, 'Baksheesh Boy'),
- (15, 'Champagne, Caviar and Hot Ice'),
- (16, 'Red Stands for Blood'),
- (17, 'Twenty Fathoms Under'),
- (18, 'Forgotten Caravan'),
- (19, 'The Two O''Clock Man'),
- (20, 'The St. Louis Blues'),
- (21, 'Passport for Vivi'),
- (22, 'Everything Shipshape'),
- (23, 'Portrait of Rocky'),
- (24, 'My Quiet Friend'),
- (25, 'Consignment for Naples'),
- (26, 'Fall Guy'),
- (27, 'Lady in Disguise'),
- (28, 'Blood and Black Gold'),
- (29, 'Desert Betrayal'),
- (30, 'The Makeup Man'),
- (31, 'The Man They All Loved'),
- (32, 'The Man from Damascus'),
- (33, 'The Big Ditch'),
- (34, 'Journey to Nashier'),
- (35, 'The Map of Murder'),
- (36, 'The Broken Wing'),
- (37, 'The Race'),
- (38, 'The Coward of Mutah Kahn'),
- (39, 'Barlochi'),
- (40, 'Gold Fever'),
- (41, 'Cairo Vendetta'),
- (42, 'The Gum Queen'),
- (43, 'The Lady from Istanbul'),
- (44, 'A Stranger to the Desert'),
- (45, 'Adventure with Andrea'),
- (46, 'The Nile Runs High'),
- (47, 'Memento from Adelaide'),
- (48, 'Pattern for Revenge'),
- (49, 'The Man with No Name'),
- (50, 'Quest for Tanina'),
- (51, 'The Diorite Bowl'),
- (52, 'The Demarco Affair'),
- (53, 'The Black Ball'),
- (54, 'The Strange Death of Van Dorn'),
- (55, 'The Big Heist'),
- (56, 'High Pressure'),
- (57, 'The Notorious Mr. Marko'),
- (58, 'The Veiled People'),
- (59, 'The Late Mr. Maru'),
- (60, 'The Star of Egypt'),
- (61, 'The Man from Cairo'),
- (62, 'Smoke Screen'),
- (63, 'The Loomis Affair'),
- (64, 'The Face of Diana'),
- (65, 'An Air of Death'),
- (66, 'The Return of Toni'),
- (67, 'Madame Dulac''s Daughter'),
- (68, 'Paid in Full'),
- (69, 'Return of Dr. Perot'),
- (70, 'The Secret of Wong Lee'),
- (71, 'The White Beetle'),
- (72, 'The Perfect Witness'),
- (73, 'Fool Proof'),
- (74, 'The Strange Fate of Professor Amar'),
- (75, 'Holiday Weekend'),
- (76, 'Adventure in Zakazik'),
- (77, 'The Big Gamble'),
- (78, 'The Mystery of Carl Kleist'),
- (79, 'Horde of the Memlooks'),
- (80, 'Congo Copper'),
- (81, 'The Beggar of Farar'),
- (82, 'A Song in the Night'),
- (83, 'The Word of a Bishop'),
- (84, 'Pharaoh''s Formula'),
- (85, 'Shakedown'),
- (86, 'Dilemma'),
- (87, 'The Dead Colleen'),
- (88, 'Interlude with Lorraine'),
- (89, 'The Lotus Cup of Amin Ra'),
- (90, 'Cairo Tour'),
- (91, 'The Money Changers'),
- (92, 'The Broken Wing'),
- (93, 'City of Baksheesh'),
- (94, 'The Man from Damascus'),
- (95, 'Dr. Markoff''s Discovery'),
- (96, 'Ace High Straight'),
- (97, 'Trail of the Assassin'),
- (99, 'The Lady from Tangiers'),
- (100, 'The Genakos Affair'),
- (101, 'Valley of the Dead'),
- (104, 'The Man in the Nile');
+-- 1. Synopses
+drop table if exists _sy, _sy2;
 create temp table _sy (num int, synopsis text) on commit drop;
 insert into _sy values
  (1, 'A very tall woman turns up at the Cafe Tambourine and announces that Rocky is going to marry her, for $5,000.'),
@@ -156,8 +60,8 @@ insert into _sy values
  (25, 'A plane carrying Rocky''s shipment crashes, and when his insurance pays more than the cargo was worth, a lot of people are angry with him.'),
  (26, 'A friend asks Rocky to hide him from the police and clear him of a theft from a member of Cairo''s diplomatic corps.'),
  (27, 'A friend lends her passport to a woman who shares an enemy with Rocky; when that enemy is murdered, Rocky is the prime suspect.'),
- (29, 'A muezzin is stabbed in the street, and Rocky is found unconscious with the knife in his hand.'),
- (30, 'A Hollywood make-up man in Cairo asks Rocky to protect him after someone takes shots at him.'),
+ (29, 'A Hollywood make-up man in Cairo asks Rocky to protect him after someone takes shots at him.'),
+ (30, 'A muezzin is stabbed in the street, and Rocky is found unconscious with the knife in his hand.'),
  (31, 'A missionary everyone liked is found dead at the Tambourine.'),
  (32, 'A disfigured man blames Rocky for his injuries, and offers to forgive him if Rocky tracks down a dangerous fugitive.'),
  (33, 'An old friend wants Rocky to put up money for a get-rich-quick plan to buy the Suez Canal.'),
@@ -221,54 +125,123 @@ insert into _sy values
  (94, 'A disfigured man blames Rocky for his injuries, and offers to forgive him if Rocky tracks down a wanted criminal.'),
  (95, 'A woman leaves Rocky a manila envelope holding something she says is worth a great deal of money.'),
  (96, 'Rocky is implicated in the murder of a gambler named Ace, and is dealt a hand of king, queen and jack.'),
- (97, 'An American is murdered, and Sergeant Greco suspects Rocky.'),
- (99, 'Rocky gets involved with a widow who knew a friend of his killed in a hotel fire.'),
- (100, 'Rocky is pulled out of bed, given an injection, and told that the Cafe Tambourine has been shut down.'),
- (101, 'Rocky''s bartender goes into hiding while Rocky tries to learn why the police are hunting for him and his yellow Fiat.'),
- (104, 'A boat carrying liquor to the Tambourine is attacked on the Nile.');
-
-update crv.episode e set title = t.title
-  from _ti t join crv.show s on s.slug = 'rocky-jordan'
- where e.show_id = s.show_id and e.episode_number = t.num and e.is_active and coalesce(btrim(e.title), '') = '';
+ (97, 'An American is murdered, and Sergeant Greco suspects Rocky.');
+create temp table _sy2 (episode_id bigint, synopsis text) on commit drop;
+insert into _sy2 values
+ (17785, 'Rocky gets involved with a widow who knew a friend of his killed in a hotel fire.'),
+ (17786, 'Rocky is pulled out of bed, given an injection, and told that the Cafe Tambourine has been shut down.'),
+ (17787, 'Rocky''s bartender goes into hiding while Rocky tries to learn why the police are hunting for him and his yellow Fiat.'),
+ (17790, 'A boat carrying liquor to the Tambourine is attacked on the Nile.');
 
 update crv.episode e set synopsis = y.synopsis
-  from _sy y join crv.show s on s.slug = 'rocky-jordan'
- where e.show_id = s.show_id and e.episode_number = y.num and e.is_active and coalesce(btrim(e.synopsis), '') = '';
+  from _sy y where e.show_id = 17 and e.episode_number = y.num and e.is_active and coalesce(btrim(e.synopsis), '') = '';
+update crv.episode e set synopsis = y.synopsis
+  from _sy2 y where e.episode_id = y.episode_id and e.show_id = 17 and coalesce(btrim(e.synopsis), '') = '';
 
-insert into crv.citation (source_id, table_name, record_id, column_name, confidence)
-select r.source_id, 'episode', e.episode_id::text, 'synopsis', 'probable'
-  from _sy y join crv.show s on s.slug = 'rocky-jordan'
-  join crv.episode e on e.show_id = s.show_id and e.episode_number = y.num and e.is_active
-  join crv.reference_source r on r.title = 'The Great Detectives of Old Time Radio: Rocky Jordan' and r.is_active
- where not exists (select 1 from crv.citation c where c.source_id = r.source_id and c.table_name = 'episode'
-                     and c.record_id = e.episode_id::text and c.column_name = 'synopsis' and c.is_active);
-
-insert into crv.citation (source_id, table_name, record_id, column_name, confidence)
-select r.source_id, 'episode', e.episode_id::text, 'title', 'probable'
-  from _ti t join crv.show s on s.slug = 'rocky-jordan'
-  join crv.episode e on e.show_id = s.show_id and e.episode_number = t.num and e.is_active and e.title = t.title
-  join crv.reference_source r on r.title = 'OTRR Series Helps: Rocky Jordan' and r.is_active
- where not exists (select 1 from crv.citation c where c.source_id = r.source_id and c.table_name = 'episode'
-                     and c.record_id = e.episode_id::text and c.column_name = 'title' and c.is_active);
-
+-- 2. Repeats
 update crv.episode e set remake_of_episode_id = o.episode_id,
        notes = concat_ws(' ', e.notes, 'V0080: a new performance of the story first heard as #' || m.orig || '.')
-  from (values (92, 36), (94, 32), (96, 7)) as m(num, orig), crv.show s, crv.episode o
- where s.slug = 'rocky-jordan' and e.show_id = s.show_id and e.episode_number = m.num and e.is_active
-   and o.show_id = s.show_id and o.episode_number = m.orig and o.is_active
+  from (values (92, 36), (94, 32), (96, 7)) as m(num, orig), crv.episode o
+ where e.show_id = 17 and e.episode_number = m.num and e.is_active
+   and o.show_id = 17 and o.episode_number = m.orig and o.is_active
    and e.remake_of_episode_id is distinct from o.episode_id;
 
-update crv.episode e set notes = concat_ws(' ', e.notes, 'V0080: The Great Detectives and Wikipedia swap #29 and #30 (The Makeup Man on May 22, Desert Betrayal on May 29); this log follows OTRR.')
-  from crv.show s
- where s.slug = 'rocky-jordan' and e.show_id = s.show_id and e.episode_number in (29, 30) and e.is_active
-   and coalesce(e.notes, '') not like '%V0080: The Great Detectives and Wikipedia swap%';
+-- 3. New episodes (regular shows get temporary high numbers; renumbered below)
+drop table if exists _new;
+create temp table _new (d date, kind smallint, title text, survives boolean, note text, synopsis text) on commit drop;
+insert into _new values
+ (date '1951-03-28', 2, 'The Man from Damascus', true, 'George Raft''s audition (Haendiges, otrDoc); a new performance of the 1949 story.', 'A disfigured man asks Rocky to help him find a dangerous fugitive he wants revenge on.'),
+ (date '1951-07-18', 1, null, null, 'Log number 4 (CBS, 1951 (George Raft)). Added in V0080.', null),
+ (date '1951-08-29', 1, null, null, 'Log number 10 (CBS, 1951 (George Raft)); last show of the season. Only the Los Angeles Times lists it (Mystery*File). Added in V0080.', null),
+ (date '1955-08-25', 2, 'Audition Show (second episode)', true, 'Haendiges log: the second of two 15-minute audition shows for a series reprise that never happened. Added in V0080.', null);
+insert into _new
+select d::date, 1, case when d::date = date '1953-02-20' then 'Four Meetings' end, null,
+       case when d::date < date '1952-10-01'
+            then 'CBS, summer 1952 (Haendiges, otrDoc, OTRR). Mystery*File found no Rocky Jordan in the Los Angeles Times between August 29, 1951 and October 13, 1952. Added in V0080.'
+            else 'CBS (Columbia Pacific Network), 1952-53 (Haendiges, otrDoc). Added in V0080.' end, null
+  from (select generate_series(date '1952-07-06', date '1952-09-07', interval '7 days') d
+        union all select generate_series(date '1952-10-13', date '1953-01-05', interval '7 days')
+        union all select generate_series(date '1953-01-16', date '1953-06-26', interval '7 days')) g;
+
+insert into crv.episode (show_id, episode_number, number_status, title, synopsis, notes, survives, released, released_precision, kind_id)
+select 17, case when n.kind = 1 then 20000 + row_number() over (order by n.d) end,
+       case when n.kind = 1 then 'assigned' else 'unknown' end,
+       n.title, n.synopsis, n.note, n.survives, n.d, 'day', n.kind
+  from _new n
+ where not exists (select 1 from crv.episode e where e.show_id = 17 and e.released = n.d and e.kind_id = n.kind and e.is_active
+                     and (n.kind = 1 or e.title = n.title));
+
+-- the July 18, 1951 broadcast is its own show, not a rebroadcast of June 27
+update crv.broadcast set is_active = false, notes = concat_ws(' ', notes, 'V0080: July 18 is its own show (log #4).')
+ where show_id = 17 and episode_id = 17784 and air_date = date '1951-07-18' and is_active;
+
+insert into crv.broadcast (episode_id, show_id, air_date, network_id, feed, status, airing_type, airing_type_is_auto)
+select e.episode_id, 17, e.released, 4, 'unspecified', 'aired', 'original', false
+  from crv.episode e
+ where e.show_id = 17 and e.kind_id = 1 and e.is_active and e.released >= date '1951-01-01'
+   and not exists (select 1 from crv.broadcast b where b.episode_id = e.episode_id and b.is_active);
+
+-- 4. Renumber everything after #97 in date order
+update crv.episode set episode_number = episode_number + 10000
+ where show_id = 17 and kind_id = 1 and is_active and released >= date '1951-01-01' and episode_number < 10000;
+update crv.episode e set episode_number = 97 + r.rn
+  from (select episode_id, row_number() over (order by released) rn from crv.episode
+         where show_id = 17 and kind_id = 1 and is_active and released >= date '1951-01-01') r
+ where e.episode_id = r.episode_id and e.episode_number is distinct from 97 + r.rn;
+
+-- 5. Network runs
+update crv.show_network_run set last_aired = date '1951-08-29' where show_network_run_id = 156 and last_aired < date '1951-08-29';
+update crv.show_network_run set first_aired = date '1952-10-13' where show_network_run_id = 155 and first_aired > date '1952-10-13';
+update crv.show_network_run set last_aired = date '1953-06-26' where show_network_run_id = 154 and last_aired < date '1953-06-26';
+insert into crv.show_network_run (show_id, network_id, first_aired, first_aired_precision, last_aired, last_aired_precision, airing_type, frequency, notes)
+select 17, 4, date '1952-07-06', 'day', date '1952-09-07', 'day', 'original', 'weekly', 'CBS, summer 1952 (Haendiges, otrDoc, OTRR; not found in the Los Angeles Times by Mystery*File)'
+ where not exists (select 1 from crv.show_network_run where show_id = 17 and first_aired = date '1952-07-06' and is_active);
+
+-- 6. Credits: George Raft on his audition; Jack Moyles on the 1952-53 run (Mystery*File)
+insert into crv.episode_credit (episode_id, person_id, role_id, billing_order)
+select e.episode_id, 2291, (select role_id from crv.credit_role where code = 'actor'), 1
+  from crv.episode e
+ where e.show_id = 17 and e.kind_id = 2 and e.released = date '1951-03-28' and e.is_active
+   and not exists (select 1 from crv.episode_credit c where c.episode_id = e.episode_id and c.person_id = 2291 and c.is_active);
+insert into crv.episode_credit (episode_id, person_id, role_id, billing_order)
+select e.episode_id, 179, (select role_id from crv.credit_role where code = 'actor'), 1
+  from crv.episode e
+ where e.show_id = 17 and e.kind_id = 1 and e.is_active and e.released between date '1952-10-13' and date '1953-06-26'
+   and not exists (select 1 from crv.episode_credit c where c.episode_id = e.episode_id and c.person_id = 179 and c.is_active);
+
+-- 7. Citations
+insert into crv.citation (source_id, table_name, record_id, column_name, confidence)
+select r.source_id, 'episode', e.episode_id::text, 'synopsis', 'probable'
+  from crv.episode e, crv.reference_source r
+ where e.show_id = 17 and e.is_active and coalesce(btrim(e.synopsis), '') <> ''
+   and r.title = 'The Great Detectives of Old Time Radio: Rocky Jordan' and r.is_active
+   and not exists (select 1 from crv.citation c where c.table_name = 'episode' and c.record_id = e.episode_id::text and c.column_name = 'synopsis' and c.is_active);
+insert into crv.citation (source_id, table_name, record_id, column_name, locator, confidence)
+select r.source_id, 'episode', e.episode_id::text, null, 'cast: Jack Moyles (Broadcasting, Oct 6, 1952)', 'probable'
+  from crv.episode e, crv.reference_source r
+ where e.show_id = 17 and e.kind_id = 1 and e.is_active and e.released between date '1952-10-13' and date '1953-06-26'
+   and r.title = 'Mystery*File: Rocky Jordan' and r.is_active
+   and not exists (select 1 from crv.citation c where c.source_id = r.source_id and c.table_name = 'episode' and c.record_id = e.episode_id::text and c.is_active);
+insert into crv.citation (source_id, table_name, record_id, column_name, locator, confidence)
+select r.source_id, 'episode', e.episode_id::text, null, 'date', 'probable'
+  from crv.episode e, crv.reference_source r
+ where e.show_id = 17 and e.is_active and e.released between date '1951-08-29' and date '1952-09-07'
+   and r.title = 'Mystery*File: Rocky Jordan' and r.is_active
+   and not exists (select 1 from crv.citation c where c.source_id = r.source_id and c.table_name = 'episode' and c.record_id = e.episode_id::text and c.is_active);
 
 do $$ begin
-  if (select count(*) from crv.episode e join crv.show s using (show_id) where s.slug = 'rocky-jordan' and e.is_active and coalesce(btrim(e.synopsis), '') <> '') < 92 then
-    raise exception 'V0080: Rocky Jordan synopses incomplete';
+  if (select count(*) from crv.episode where show_id = 17 and is_active and coalesce(btrim(synopsis), '') <> '') < 93 then
+    raise exception 'V0080: synopses incomplete';
   end if;
-  if exists (select 1 from crv.episode e join crv.show s using (show_id) where s.slug = 'rocky-jordan' and e.episode_number between 1 and 97 and e.is_active and coalesce(btrim(e.title), '') = '') then
-    raise exception 'V0080: Rocky Jordan #1-97 still untitled';
+  if (select count(*) from crv.episode where show_id = 17 and kind_id = 1 and is_active) <> 154
+     or (select max(episode_number) from crv.episode where show_id = 17 and is_active) <> 154 then
+    raise exception 'V0080: expected 154 numbered shows';
+  end if;
+  if (select released from crv.episode where show_id = 17 and episode_number = 118) <> date '1952-10-13' then
+    raise exception 'V0080: numbering';
+  end if;
+  if (select count(*) from crv.episode where show_id = 17 and kind_id = 2 and is_active) <> 3 then
+    raise exception 'V0080: auditions';
   end if;
 end $$;
 
