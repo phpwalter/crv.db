@@ -5760,7 +5760,8 @@ insert into _pf values
 insert into research.person_fact (person_id, field, value, precision, qualifier, source_id, candidate, status, note)
 select p.person_id, f.field, f.value, f.precision, f.qualifier, s.source_id, f.candidate, f.status, f.note
   from _pf f join crv.person p on p.slug = f.slug join research.source s on s.source_key = 'wikidata'
-on conflict (person_id, field, value, qualifier, source_id) do nothing;
+ where not exists (select 1 from research.person_fact x where x.person_id = p.person_id and x.field = f.field and x.value = f.value
+                    and x.qualifier is not distinct from f.qualifier and x.source_id = s.source_id);
 
 drop table if exists _d;
 create temp table _d (slug text, field text, value date, precision text, qid text) on commit drop;
@@ -8256,6 +8257,7 @@ select p.person_id, a.alias, (select alias_type_id from crv.person_alias_type wh
 do $$ begin
   if (select count(*) from research.person_search) < 718 then raise exception 'people load: searches missing'; end if;
   if (select count(*) from research.person_fact) < 4740 then raise exception 'people load: facts missing'; end if;
+  if (select count(*) from research.person_fact) > 4990 then raise exception 'people load: facts duplicated'; end if;
 end $$;
 
 commit;
