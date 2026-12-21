@@ -17,14 +17,17 @@ language sql stable security definer set search_path to 'crv', 'public', 'pg_tem
         select c.person_id, s.slug, extract(year from s.first_aired)::integer
           from crv.show_credit c join crv.show s on s.show_id = c.show_id and s.is_active
          where c.is_active
+    ), agg as (
+        select cr.person_id, array_agg(distinct cr.slug) shows, min(cr.y) first_year, max(cr.y) last_year
+          from cr group by cr.person_id
+    ), al as (
+        select a.person_id, array_agg(a.alias_name order by a.alias_name) aliases
+          from crv.person_alias a where a.is_active group by a.person_id
     )
-    select p.person_id, p.slug, p.full_name,
-           coalesce((select array_agg(a.alias_name order by a.alias_name) from crv.person_alias a
-                      where a.person_id = p.person_id and a.is_active), '{}'),
-           coalesce((select array_agg(distinct cr.slug) from cr where cr.person_id = p.person_id), '{}'),
-           (select min(cr.y) from cr where cr.person_id = p.person_id),
-           (select max(cr.y) from cr where cr.person_id = p.person_id)
+    select p.person_id, p.slug, p.full_name, coalesce(al.aliases, '{}'), coalesce(agg.shows, '{}'), agg.first_year, agg.last_year
       from crv.person p
+      left join agg on agg.person_id = p.person_id
+      left join al on al.person_id = p.person_id
      where p.is_active
      order by p.sort_name, p.person_id;
 $$;
