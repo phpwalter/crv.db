@@ -35,7 +35,7 @@ when a rule here turns out wrong, fix the rule here in the same change.
 
 | Source | Use it for | Watch out for |
 |---|---|---|
-| Walter's own collection and logs (`D:\OTR\…`, his log files) | Episode titles, dates, what survives | File-name spelling; performers in file names |
+| Walter's own collection (`D:\OTR\…`) | **What survives and what is in the collection, only** (Walter, 2026-12-21). Never a date or title vote | File names are often wrong: misdated, mistitled, filed under the wrong show |
 | **RadioGOLDINdex** (J. David Goldin, UMKC): POST `https://radiogoldin.library.umkc.edu/Home/radioGoldIndexSearch`, form fields `programName`, `count` (100), `pageNo`, `sortby` | Who was in each logged recording, with role tags (writer, director, announcer…); sometimes the character ("as Miss Duffy") | Other programs sharing the search words (Casey Stengel under "Casey"); TV soundtracks (Superman 1952–58); foreign productions of the same scripts (Australian Inner Sanctum, Dangerous Assignment, Fat Man); untagged crew; garbled entries; characters listed as performers; placeholder names ("George Spelvin") |
 | **Wikipedia** (API: `action=query&list=search`, then `action=parse&prop=wikitext`) | Who played which character, dates of cast changes, creators, writers | Articles that mostly cover the TV or film version; rate limits (HTTP 429: wait and retry slowly, one request at a time with pauses); disambiguation pages |
 | Published logs (Haendiges, Novak/Torres, OTRR), BBC release credits | Episode lists, the star of a lost episode, full casts of BBC productions | Logs disagree on dates and titles; record the source of each value |
@@ -152,3 +152,106 @@ Report in this order:
 - **Every name or credit that rests on Claude's own knowledge.**
 - **Doubtful pairs kept apart.**
 - **Open questions, as specific decisions Walter can answer in a word.**
+
+## 10. The research pipeline: shows without a log
+
+Walter, 2026-12-21. Every show without an episode log is researched this way, genre by genre.
+
+### 10.1 Order and scope
+
+- **Genre by genre**, each show under its **primary genre** (one genre per show, recorded in `research.study.genre_id`).
+- **Alphabetical** within a genre, ignoring a leading "The", "A" or "An".
+- **Scope:** shows with no log, and shows whose log is thin (well under the known episode count).
+- **A genre loads into the site when all of its shows have passed the quality gate (10.8).**
+
+### 10.2 Show boundaries first
+
+Before any voting, write down what the show is: its runs (network, years, days and times, sponsor), revivals,
+title changes, syndicated versions and other-country productions. Each run gets a `run_label`. Sources that cover
+different runs do not disagree; they describe different things.
+
+### 10.3 Find sources, register them, keep copies
+
+- Search **by type**, beyond the usual sites:
+  - **broadcast-era:** newspaper radio listings (Library of Congress, Fultonhistory, Google News Archive, paid
+    archives where Walter has access), network program logs, dated scripts, library and archive collections;
+  - **reference books:** Dunning, *On the Air*; Martin Grams' show histories; Swartz & Reinehr;
+  - **logs:** RadioGOLDINdex, Jerry Haendiges, Digital Deli, OTRR, otrsite.com, fan logs that name their sources;
+  - **encyclopedias and podcasts:** Wikipedia, The Great Detectives of Old Time Radio;
+  - **Walter's collection** (survival only).
+- **Register every source** in `research.source`: kind, weight, family, URL, what it is derived from.
+- **Save a copy** of every page or file fetched in crv.research `snapshots/<show>/<source>/` and register it in
+  `research.snapshot`. A vote that cannot be traced to a saved copy does not count.
+
+### 10.4 Votes
+
+Votes are **per fact**: an episode's existence, date, title and survival are voted separately.
+
+| Kind | Weight | Examples |
+|---|---|---|
+| broadcast | 4 | newspaper listings, network logs, dated scripts |
+| reference | 3 | Dunning, Grams, Swartz & Reinehr |
+| log, encyclopedia, podcast | 2 | RadioGOLDINdex, Haendiges, Digital Deli, OTRR, Wikipedia, The Great Detectives |
+| other | 1 | a fan log that names its sources |
+| collection | 0 | Walter's files: survival only |
+
+- **Independence:** sources that copy one another share a `family` and cast **one** vote between them (the heaviest
+  member's). Most MP3-set logs descend from RadioGOLDINdex; list them in its family unless they show their own sources.
+- **The heaviest total wins.** A date that wins on weight but differs from the runner-up by more than a day, or a
+  title that differs in more than spelling and capitals, is **contested** and goes on the review list with every
+  answer and its sources.
+- **Confidence** per fact: `agreed` (no dissent), `majority`, `contested`, `single-source`.
+- **Losing answers are kept** in `research.episode.dissent`; a losing title becomes an alternate title when loaded
+  if it was really used (not a misspelling).
+- A source we doubt does not get its weight cut silently: lower its `weight` in the register with a note.
+
+### 10.5 Lining up episodes across sources
+
+Votes are counted only after every source's episodes are lined up (`research.alignment`):
+
+1. Same run, air dates within 3 days, and titles alike (similarity 0.8 or more): `date+title`.
+2. Same run, same date, one title missing or generic: `date`.
+3. Titles alike, dates missing or more than 3 days apart: `title`, **doubtful**.
+4. A run of episodes in the same order between two matched anchors: `sequence`.
+
+A doubtful line-up is flagged, not voted on, until it is confirmed.
+
+### 10.6 Numbering
+
+Numbers are not voted on: compilers invent them. Once the log is resolved, episodes are numbered **in broadcast
+order within the show**, re-productions numbered, repeats, auditions and pilots not (section 1). A show whose
+established numbering is widely used (a show's own on-air numbers, a canonical log Walter names) keeps it, recorded
+in the study notes.
+
+### 10.7 People
+
+- Every name exactly as a source wrote it goes into `research.name_variant`, tied to a person, or marked
+  `new`, `kept-apart` or `doubtful`, with the evidence. Matching follows section 7.
+- **New people with a clear source** (a credited name with a role) are loaded; possible duplicates, spelling
+  variants and conflicts go on the review list (Walter, 2026-12-21).
+- Misspellings stay in `research.name_variant` and never become crv aliases.
+- Credits are voted like episode facts: who played which part, and between which dates.
+
+### 10.8 Stored for later use, and the quality gate
+
+For each show, crv.research holds `shows/<slug>/`:
+
+- `dossier.md`: runs and boundaries, sources found and their families, coverage (episodes with two or more
+  independent sources), contested facts, what is still unknown;
+- `log.tsv`: the resolved log, every field with its confidence;
+- `credits.tsv` and `names.tsv`: the resolved cast and crew, and every name variant.
+
+A show passes the gate when its dossier exists, every contested fact has an answer from Walter or a stated
+default, and its line-ups have no unconfirmed doubtful entries. Then its log is loaded by migration, linked back
+through `research.episode.crv_episode_id`.
+
+### 10.9 Agents and scripts
+
+- **Scripts do the rule work**: fetching (on Walter's machine), extraction, line-up, voting, name matching and
+  migration generation. They use no model time.
+- **Agents do the judgment work**, one task each with a brief that points here: scouting sources for a show,
+  writing an extractor for a new kind of source, settling contested cases, writing synopses. An agent writes its
+  results to crv.research and returns a short summary, never the raw material.
+- **Routine extraction and synopses can run on a smaller model**; conflicts, people and checks do not.
+- **An independent check** by an agent that did not do the work samples each genre against the saved copies
+  before it loads.
