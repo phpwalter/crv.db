@@ -934,7 +934,7 @@ insert into _ns values
 ('terror-by-night', 'Terror by Night', 'Horror', 3, '1936-03-01', 'day', '1936-05-31', 'day', 672, 'ghost dramas'),
 ('terry-and-the-pirates', 'Terry and the Pirates', 'Children', 4, '1937-11-01', 'day', '1948-06-30', 'day', 672, 'juvenile adventure serial, from the comic strip by milton caniff'),
 ('tex-an-jinx', 'Tex An!) Jinx', 'Musical', 10, '1946-04-22', 'day', '1959-02-27', 'day', 673, 'talk; initially one of the three major husbandwife breakfast shows'),
-('texaco-star-theater', 'The Texaco Star Theater', 'Anthology', 1, '1938-10-05', 'day', '1948-09-15', 'day', 674, 'and eddie cantor (cbs, 1936-38) before opening its s tar theater in 1938'),
+('texaco-star-theater', 'The Texaco Star Theater', 'Variety', 5, '1938-10-05', 'day', '1948-09-15', 'day', 674, 'variety'),
 ('that-brewster-boy', 'That Brewster Boy', 'Comedy', 3, '1941-09-08', 'day', '1945-03-02', 'day', 674, 'situation comedy'),
 ('that-hammer-guy', 'That Hammer Guy', 'Detective', 3, '1953-01-06', 'day', '1954-10-05', 'day', 675, 'detective drama, based on the novels by mickey spillane'),
 ('thatcher-colt-mysteries', 'Thatcher Colt Mysteries', 'Detective', 3, '1936-09-27', 'day', '1938-04-03', 'day', 675, 'detective drama, based on the novels of anthony abbot (fulton oursler)'),
