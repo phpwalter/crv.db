@@ -26,10 +26,17 @@ insert into _fx values
  ('eileen-heckart', 'died', '1905-06-23', null, null),
  ('arnold-stang',   'born', '1905-04-08', null, null);
 
-update crv.person p set born = f.good, born_precision = case when f.good is null then null else 'day' end
-  from _fx f where f.slug = p.slug and f.field = 'born' and p.born = f.bad;
-update crv.person p set died = f.good, died_precision = case when f.good is null then null else 'day' end
-  from _fx f where f.slug = p.slug and f.field = 'died' and p.died = f.bad;
+-- Birth and death change together: a death before the birth is refused even for a moment.
+update crv.person p
+   set born = case when b.slug is not null then b.good else p.born end,
+       born_precision = case when b.slug is null then p.born_precision when b.good is null then null else 'day' end,
+       died = case when d.slug is not null then d.good else p.died end,
+       died_precision = case when d.slug is null then p.died_precision when d.good is null then null else 'day' end
+  from (select distinct slug from _fx) x
+  left join _fx b on b.slug = x.slug and b.field = 'born'
+  left join _fx d on d.slug = x.slug and d.field = 'died'
+ where p.slug = x.slug
+   and ((b.slug is not null and p.born = b.bad) or (d.slug is not null and p.died = d.bad));
 
 insert into crv.citation (source_id, table_name, record_id, column_name, confidence, notes)
 select r.source_id, 'person', p.person_id::text, f.field, 'probable', 'Wikidata ' || f.qid || ' (replaces a corrupt 1905 date from the CBSRMT catalogue)'
