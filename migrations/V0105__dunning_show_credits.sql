@@ -2,8 +2,8 @@
 -- new show-level credits). The credit parser was rebuilt first (crv.research tools/dunning_credits.py): 59 of a random 60
 -- credits checked by hand against the page text were right.
 --
--- 1494 credits: 833 for people on file, 661 for up to 526 new names (a name that matches someone on file is credited to them).
--- 153 credits with a doubtful name are not loaded: they are in research.review for Walter.
+-- 1493 credits: 833 for people on file, 660 for up to 525 new names (a name that matches someone on file is credited to them).
+-- 154 credits with a doubtful name are not loaded: they are in research.review for Walter.
 -- Characters are in the notes ("As X"); each credit is cited to Dunning (probable) with its page.
 -- 42 OCR misprints are kept in research.name_variant so they match the right person next time.
 -- A new name that now matches exactly one person on file is credited to that person instead of creating a duplicate.
@@ -422,7 +422,6 @@ insert into _np values
 ('Peter Barnum', 'Peter', null, 'Barnum', null),
 ('Peter Barry', 'Peter', null, 'Barry', null),
 ('Peter Prescott', 'Peter', null, 'Prescott', null),
-('Phillips H. Lord', 'Phillips', 'H', 'Lord', null),
 ('Ralph Curtiss', 'Ralph', null, 'Curtiss', null),
 ('Ralph Emerson', 'Ralph', null, 'Emerson', null),
 ('Ray Erlenborn', 'Ray', null, 'Erlenborn', null),
@@ -515,9 +514,9 @@ insert into _np values
 ('Victor Arden', 'Victor', null, 'Arden', null),
 ('Victor Borge', 'Victor', null, 'Borge', null),
 ('Victor Miller', 'Victor', null, 'Miller', null),
-('Victor Seydel', 'Victor', null, 'Seydel', null);
+('Victor Seydel', 'Victor', null, 'Seydel', null),
+('Vincent Pelletier', 'Vincent', null, 'Pelletier', null);
 insert into _np values
-('Vincent Pelletier', 'Vincent', null, 'Pelletier', null),
 ('Vivian Fridell', 'Vivian', null, 'Fridell', null),
 ('Wally Ramsey', 'Wally', null, 'Ramsey', null),
 ('Walt Ehrgott', 'Walt', null, 'Ehrgott', null),
@@ -1506,7 +1505,6 @@ insert into _sc values
 ('lights-out', 'mason-adams', 'Mason Adams', 'actor', 'Dunning, On the Air (1998), p. 415', 415),
 ('lights-out', 'mercedes-mccambridge', 'Mercedes McCambridge', 'actor', 'Dunning, On the Air (1998), p. 415', 415),
 ('lights-out', 'murray-forbes', 'Murray Forbes', 'actor', 'Dunning, On the Air (1998), p. 415', 415),
-('lights-out', null, 'Phillips H. Lord', 'actor', 'Dunning, On the Air (1998), p. 415', 415),
 ('lights-out', 'raymond-edward-johnson', 'Raymond Edward Johnson', 'actor', 'Dunning, On the Air (1998), p. 415', 415),
 ('lights-out', 'robert-griffin', 'Robert Griffin', 'actor', 'Dunning, On the Air (1998), p. 415', 415),
 ('lights-out', null, 'Robert Guilbert', 'actor', 'Dunning, On the Air (1998), p. 415', 415),
@@ -1553,9 +1551,9 @@ insert into _sc values
 ('lum-and-abner-show', 'lou-crosby', 'Lou Crosby', 'announcer', 'Dunning, On the Air (1998), p. 428', 428),
 ('lum-and-abner-show', null, 'Norris Goff', 'actor', 'As Columbus " Lum" Edwards, Abner Peabody, Lum, Abner; Dunning, On the Air (1998), p. 428', 428),
 ('lum-and-abner-show', null, 'Opie Cates', 'music', 'Dunning, On the Air (1998), p. 428', 428),
-('lum-and-abner-show', null, 'Ralph Emerson', 'music', 'Dunning, On the Air (1998), p. 428', 428);
+('lum-and-abner-show', null, 'Ralph Emerson', 'music', 'Dunning, On the Air (1998), p. 428', 428),
+('lum-and-abner-show', 'roz-rogers', 'Roz Rogers', 'writer', 'Dunning, On the Air (1998), p. 428', 428);
 insert into _sc values
-('lum-and-abner-show', 'roz-rogers', 'Roz Rogers', 'writer', 'Dunning, On the Air (1998), p. 428', 428),
 ('lum-and-abner-show', null, 'Sybil Chism', 'music', 'Dunning, On the Air (1998), p. 428', 428),
 ('lum-and-abner-show', 'wendell-niles', 'Wendell Niles', 'announcer', 'Dunning, On the Air (1998), p. 428', 428),
 ('lux', null, 'Max Uhlig', 'sound_effects', 'Dunning, On the Air (1998), p. 432', 432),
@@ -2239,6 +2237,7 @@ select s.show_id, v.kind, v.k, v.q, nullif(v.o, '') from (values
 ('dunning:person:lets-pretend:George O''Donnell:sound_effects', 'lets-pretend', 'person', 'Dunning credits George O''Donnell (Sound Effects) on Let''s Pretend (p. 407): close spelling of Gene O''Donnell (0.87); same era', '{"candidate": "gene-odonnell", "printed": null}'),
 ('dunning:person:life-of-riley:Marx Loeb:director', 'life-of-riley', 'person', 'Dunning credits Marx Loeb (Director) on The Life of Riley (p. 412): close spelling of Marx B. Loeb (0.90); same era', '{"candidate": "marx-b-loeb", "printed": null}'),
 ('dunning:person:lights-out:Bill Brown:sound_effects', 'lights-out', 'person', 'Dunning credits Bill Brown (Sound Effects) on Lights Out (p. 415): close spelling of Bill Brownell (0.87); same era', '{"candidate": "bill-brownell", "printed": null}'),
+('dunning:person:lights-out:Philip Lord:actor', 'lights-out', 'person', 'Dunning credits Philip Lord (Actor) on Lights Out (p. 415): unreadable in the scan', '{"candidate": null, "printed": null}'),
 ('dunning:person:lone-ranger:Charles Wood:announcer', 'lone-ranger', 'person', 'Dunning credits Charles Wood (Announcer) on The Lone Ranger (p. 420): close spelling of Charles Woolf (0.88); same era', '{"candidate": "charles-woolf", "printed": null}'),
 ('dunning:person:lone-ranger:Fred Fry:sound_effects', 'lone-ranger', 'person', 'Dunning credits Fred Fry (Sound Effects) on The Lone Ranger (p. 420): close spelling of Fred Foy (0.88); credited on this show, same era', '{"candidate": "fred-foy", "printed": null}'),
 ('dunning:person:luke-slaughter-of-tombstone:Fran Van Hartesveldt:writer', 'luke-slaughter-of-tombstone', 'person', 'Dunning credits Fran Van Hartesveldt (Writer) on Luke Slaughter of Tombstone (p. 428): close spelling of Fran Van Hartesfeldt (0.95); same era', '{"candidate": "fran-van-hartesfeldt", "printed": null}'),
@@ -2281,7 +2280,7 @@ select s.show_id, v.kind, v.k, v.q, nullif(v.o, '') from (values
 on conflict (item_key) do nothing;
 
 do $$ begin
-  if (select count(*) from crv.show_credit x where x.is_active and x.notes like '%Dunning, On the Air (1998)%') < 1344 then
+  if (select count(*) from crv.show_credit x where x.is_active and x.notes like '%Dunning, On the Air (1998)%') < 1343 then
     raise exception 'V0105: Dunning credits missing';
   end if;
 end $$;
