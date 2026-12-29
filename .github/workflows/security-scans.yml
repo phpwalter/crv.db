@@ -1,7 +1,7 @@
 # Semgrep, Gitleaks and Trivy on every push to a pull request.
 # Each one fails only on problems the pull request adds. HEAD is GitHub's merge
 # of the pull request into its base branch, so HEAD^1 is the base.
-# The tools are pinned, and downloads are checked against their SHA-256.
+# Gitleaks and Trivy downloads are checked against their SHA-256.
 name: Security scans
 
 on:
