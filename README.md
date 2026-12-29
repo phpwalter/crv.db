@@ -12,7 +12,7 @@ The full architecture is in [crv.gen/docs/ARCHITECTURE.md](https://github.com/ph
 ## Conventions
 
 - **Audit columns on every table:** `is_active`, `created_at`, `created_by`, `modified_at`, `modified_by`. `created_by` and `modified_by` reference the app user table.
-- **No hard deletes.** "Delete" means `is_active = false`.
+- **No hard deletes.** "Delete" means `is_active = false`. One exception: old curator applications (V0118), as the privacy policy promises.
 - **No direct table access** for applications. `crv.api` and `crv.gen` connect as roles that can only `EXECUTE` functions/procedures. Admin logons are the only exception.
 - Functions (`crv.fn_*`) read. Procedures (`crv.sp_*`) write. Every write procedure takes the acting user's id.
 - Write procedures add the affected pages to the rebuild queue, which `crv.gen` processes.
