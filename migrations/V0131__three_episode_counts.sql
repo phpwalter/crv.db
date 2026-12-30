@@ -1,8 +1,10 @@
--- V0112: Walter's last three episode counts (2026-12-28)
+-- V0131: Walter's last three episode counts (2026-12-28)
 --
 -- The Mel Blanc Show 43 (Digital Deli, OTRR), The Goon Show 250 (238 plus 12 specials, Wikipedia),
--- Command Performance 433 (419 programs plus 14 specials, Haendiges), which corrects the 423 loaded by V0111.
+-- Command Performance 433 (419 programs plus 14 specials, Haendiges), which corrects the 423 loaded by V0130.
 -- Safe to run more than once.
+-- Already on the live database, applied there as V0112 before other files in main took that number.
+-- The notes it stores still say V0112, to match the live rows.
 
 begin;
 

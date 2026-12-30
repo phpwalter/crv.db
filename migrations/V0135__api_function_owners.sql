@@ -1,9 +1,10 @@
--- V0116: api functions run as crv_owner, not the superuser
+-- V0135: api functions run as crv_owner, not the superuser
 --
 -- V0016, V0019 and V0027 left six SECURITY DEFINER functions owned by root,
 -- so they run with superuser rights. The other api functions belong to crv_owner. These six and episode_audio
 -- could also be executed by PUBLIC. crv_app keeps its own grant, so crv.api works as before.
 -- No function body and no data changes. Safe to run more than once.
+-- Already on the live database, applied there as V0116 before other files in main took that number.
 
 begin;
 

@@ -1,4 +1,4 @@
--- V0117: show and episode details no longer return file paths, recording locations or internal notes
+-- V0136: show and episode details no longer return file paths, recording locations or internal notes
 --
 -- Anyone can sign up for a read key, and these details are what that key sees. Five fields are left out:
 --   crv.episode_detail      notes, cast[].notes, recordings[].location, recordings[].file_path
@@ -7,6 +7,7 @@
 -- Kept, because the site shows them or they are plain facts: notes on airings, characters and sources,
 -- and schedule_notes on network runs. Audio still comes from api.episode_audio (audio keys only).
 -- Safe to run more than once.
+-- Already on the live database, applied there as V0117 before other files in main took that number.
 
 begin;
 

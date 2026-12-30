@@ -1,6 +1,8 @@
--- V0114: Vitamin Flintheart and Flattop on Dick Tracy (Walter, 2026-12-28: load the new character portraits)
+-- V0133: Vitamin Flintheart and Flattop on Dick Tracy (Walter, 2026-12-28: load the new character portraits)
 --
 -- John Dunning, On the Air (1998), p. 215, names both among the serial's characters. Safe to run more than once.
+-- Already on the live database, applied there as V0114 before other files in main took that number.
+-- The notes it stores still say V0114, to match the live rows.
 
 begin;
 
@@ -24,7 +26,7 @@ on conflict do nothing;
 do $$ begin
   if (select count(*) from _n n join crv.show_character c on c.character_name = n.name and c.is_active
         join crv.show s on s.show_id = c.show_id and s.slug = 'dick-tracy'
-        join crv.citation t on t.table_name = 'show_character' and t.record_id = c.character_id::text and t.is_active) <> 2
+        join crv.citation t on t.table_name = 'show_character' and t.record_id = c.character_id::text and t.column_name = 'character_name' and t.is_active) <> 2
   then raise exception 'Dick Tracy characters not loaded'; end if;
 end $$;
 

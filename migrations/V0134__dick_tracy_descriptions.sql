@@ -1,9 +1,11 @@
--- V0115: descriptions for Tania and Vitamin Flintheart on Dick Tracy (Walter, 2026-12-28: Tania has no background)
+-- V0134: descriptions for Tania and Vitamin Flintheart on Dick Tracy (Walter, 2026-12-28: Tania has no background)
 --
 -- Tania: no source found says who the character was in the story. The Beatrice Pons biography on the Car 54
 -- tribute site gives the voice; it and Wikipedia (citing Cox, Radio Crime Fighters, p. 98) give January 1938.
 -- Vitamin Flintheart: Dunning, On the Air (1998), p. 215, lists him among the strip characters in the serial.
 -- Only replaces the V0060 placeholder or an empty description. Safe to run more than once.
+-- Already on the live database, applied there as V0115 before other files in main took that number.
+-- The notes it stores still say V0115, to match the live rows.
 
 begin;
 

@@ -1,9 +1,11 @@
--- V0113: applications to help curate a show, sent from the site's form (2026-12-28)
+-- V0132: applications to help curate a show, sent from the site's form (2026-12-28)
 --
 --   crv.curator_application   one row per application, waiting for Walter to read
 --   api.apply_curator         called by POST /v1/curators (no key); 3 a day per e-mail address, 200 a day in all
 --
--- An application grants nothing: it makes no user and gives no rights. Safe to run more than once.
+-- An application grants nothing: it makes no user and gives no rights.
+-- After V0138, never run this again on its own: it would bring back the version of api.apply_curator without the age check.
+-- Already on the live database, applied there as V0113 before other files in main took that number.
 
 begin;
 
@@ -65,7 +67,7 @@ grant execute on function api.apply_curator(text, text, text, text[], text) to c
 do $$ begin
   if to_regclass('crv.curator_application') is null
      or not has_function_privilege('crv_app', 'api.apply_curator(text, text, text, text[], text)', 'execute') then
-    raise exception 'V0113: curator applications not set up';
+    raise exception 'V0132: curator applications not set up';
   end if;
 end $$;
 

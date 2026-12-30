@@ -1,4 +1,4 @@
--- V0109: gaps filled on the 273 published shows: air dates, exact dates, episode counts, summaries (Walter, 2026-12-27:
+-- V0128: gaps filled on the 273 published shows: air dates, exact dates, episode counts, summaries (Walter, 2026-12-27:
 -- find data on all shows and populate the SHOWS table; "stop at the 273").
 --
 -- Sources: Dunning, the Haendiges, Digital Deli (Wayback Machine copies) and OTRR logs, RadioGOLDINdex, Wikipedia; each value cited in crv.citation.
@@ -6,7 +6,8 @@
 -- Summaries are written in our own words. fantastic-four's rests only on the description on file, so it has no citation.
 -- Held back for Walter: 15 values the sources disagree on, the exact first dates of 3 of those shows (they would fall after
 -- the year-only last date still on file), and Boris Karloff's Treasure Chest (summary says 1950, dates on file 1949).
--- Safe to run more than once.
+-- Safe to run again until V0130 changes some of these values; after that it stops and changes nothing.
+-- Already on the live database, applied there as V0109 before other files in main took that number.
 
 begin;
 

@@ -1,11 +1,12 @@
--- V0120: people who apply to help curate confirm that they are 18 or older (Walter, 2026-12-29)
+-- V0138: people who apply to help curate confirm that they are 18 or older (Walter, 2026-12-29)
 --
 --   crv.curator_application.adult_confirmed_at   when the box was ticked; no date of birth is asked for or kept
 --   api.apply_curator                            takes the answer as a new last argument, and refuses anything but true
 --
 -- The API and the form must be updated together with this. It also lets an application marked 'declined' be deleted at
--- once, whatever its age (V0118 waits 3 months): the privacy policy promises deletion on request, and for anyone under 18.
--- Needs V0118. Safe to run more than once.
+-- once, whatever its age (V0137 waits 3 months): the privacy policy promises deletion on request, and for anyone under 18.
+-- Needs V0137. Safe to run more than once.
+-- Already on the live database, applied there as V0120 before other files in main took that number.
 
 begin;
 
@@ -65,7 +66,7 @@ grant execute on function api.apply_curator(text, text, text, text[], text, bool
 do $$ begin
   if to_regprocedure('api.apply_curator(text, text, text, text[], text)') is not null
      or not has_function_privilege('crv_app', 'api.apply_curator(text, text, text, text[], text, boolean)', 'execute') then
-    raise exception 'V0120: the age confirmation is not set up';
+    raise exception 'V0138: the age confirmation is not set up';
   end if;
 end $$;
 

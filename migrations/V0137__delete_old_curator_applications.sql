@@ -1,10 +1,12 @@
--- V0118: applications to help curate are deleted after 3 months, unless the person became a curator (Walter, 2026-12-29)
+-- V0137: applications to help curate are deleted after 3 months, unless the person became a curator (Walter, 2026-12-29)
 --
 --   api.delete_old_applications()   deletes them for good and returns how many; meant to run once a day
 --                                   (crv.api: php bin/delete-old-applications.php)
 --
 -- The one exception to "no hard deletes": the privacy policy promises this, and an inactive row would still hold the
--- person's name and e-mail address. The table goes on refusing to delete every other row. Safe to run more than once.
+-- person's name and e-mail address. The table goes on refusing to delete every other row.
+-- If it is run again, run V0138 after it, which replaces its trigger.
+-- Already on the live database, applied there as V0118 before other files in main took that number.
 
 begin;
 
@@ -39,7 +41,7 @@ grant execute on function api.delete_old_applications() to crv_app, crv_owner;
 do $$ begin
   if not has_function_privilege('crv_app', 'api.delete_old_applications()', 'execute')
      or exists (select 1 from pg_trigger where tgrelid = 'crv.curator_application'::regclass and tgname = 'no_delete') then
-    raise exception 'V0118: deleting old applications is not set up';
+    raise exception 'V0137: deleting old applications is not set up';
   end if;
 end $$;
 

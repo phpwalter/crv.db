@@ -1,4 +1,4 @@
--- V0111: Walter's answers to the questions on the 273 published shows (show-questions.csv, 2026-12-28)
+-- V0130: Walter's answers to the questions on the 273 published shows (show-questions.csv, 2026-12-28)
 --
 -- 135 dates, episode counts and summaries, each where Walter chose between sources; cited in crv.citation.
 -- Corrected: Afloat with Henry Morgan (Australian pirate serial, not the comedian), Nero Wolfe (the 1950-51 series only),
@@ -6,7 +6,9 @@
 -- Alien Worlds: dates set; it stays Australian, as Walter answered.
 -- Command Performance, 423 episodes, is Walter's own figure: no source found gives it, so it has no citation.
 -- Not loaded: The Goon Show ("no" to 238, no other number given) and The Mel Blanc Show (424 was written, the sources say 42 or 43).
--- Safe to run more than once.
+-- Safe to run again until V0131 changes one of these values; after that it stops and changes nothing.
+-- Already on the live database, applied there as V0111 before other files in main took that number.
+-- The notes it stores still say V0111, to match the live rows.
 
 begin;
 

@@ -1,4 +1,4 @@
--- V0110: cast, crew, dates and bios for the 273 published shows (Walter, 2026-12-27: go through the 273 shows, find data
+-- V0129: cast, crew, dates and bios for the 273 published shows (Walter, 2026-12-27: go through the 273 shows, find data
 -- on cast and crew and populate the PEOPLE table).
 --
 -- Sources: Dunning, RadioGOLDINdex, Haendiges, Digital Deli, OTRR, Wikipedia, Wikidata; every credit, date and bio cited.
@@ -7,6 +7,8 @@
 -- Elaine Sterne Carrington is Elaine Carrington); 15 similar names kept apart as new people. Dates that Wikidata and Wikipedia
 -- disagree on, and doubtful people, were left out and listed for Walter.
 -- Fills only empty person fields. Safe to run more than once.
+-- Already on the live database, applied there as V0110 before other files in main took that number.
+-- V0110 to V0127 refer by id to people this file adds, so on live it ran before them.
 
 begin;
 
