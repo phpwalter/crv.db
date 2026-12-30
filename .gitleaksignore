@@ -1,0 +1,3 @@
+# False positives (reviewed). One fingerprint per line: commit:file:rule:line
+# V0124 line 65: source locator 'ia-The_Embittered_Secretary walter:walter-490807' (an episode title and file id), not a secret.
+757e7a75e70560cc7ef17fefa978892e445cea9e:migrations/V0124__adventures_of_frank_race_episode_log.sql:generic-api-key:65
