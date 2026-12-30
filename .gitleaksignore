@@ -1,0 +1,4 @@
+# False positives (reviewed). One fingerprint per line: commit:file:rule:line
+# V0124 line 65 is an episode source locator (an archive.org file name next to one of Walter's file ids), not a credential.
+757e7a75e70560cc7ef17fefa978892e445cea9e:migrations/V0124__adventures_of_frank_race_episode_log.sql:generic-api-key:65
+b99040bdf353d28098e0b5769d764ca8ae2f1952:.gitleaksignore:generic-api-key:2
