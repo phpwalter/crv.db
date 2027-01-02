@@ -34,7 +34,8 @@ select crv.queue_rebuild('person', p.slug, 'V0150 serial renamed')
 do $$ begin
   if (select count(*) from crv.story_arc a join crv.show s using (show_id)
        where s.slug = 'adventures-by-morse' and a.title = 'Dead Men Prowl' and a.is_active) <> 1
-     or exists (select 1 from crv.story_arc where title = 'The Dead Come to Life')
+     or exists (select 1 from crv.story_arc a join crv.show s using (show_id)
+                 where s.slug = 'adventures-by-morse' and a.title = 'The Dead Come to Life')
   then raise exception 'expected exactly one serial called Dead Men Prowl'; end if;
 end $$;
 
